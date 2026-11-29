@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import WorldCountryPanel from "@/components/features/worldCountryPanel";
 import WorldMap from "@/components/ui/worldMap";
@@ -57,6 +58,27 @@ const japanPrefectures = new Set([
   "Kagoshima",
   "Okinawa",
 ]);
+
+export const metadata: Metadata = {
+  title: "世界ギャラリー - 訪れた国・地域から探す",
+  description:
+    "太田智暉が訪れた国・地域ごとに整理した世界の写真ギャラリー。世界地図から国を選んで、その土地で撮影した写真をご覧ください。",
+  alternates: {
+    canonical: "https://tomokiota.com/ja/gallery/world",
+    languages: {
+      ja: "https://tomokiota.com/ja/gallery/world",
+      en: "https://tomokiota.com/en/gallery/world",
+    },
+  },
+  openGraph: {
+    title: "世界ギャラリー - 訪れた国・地域から探す",
+    description:
+      "世界地図から国を選んで、その土地で撮影した写真をご覧ください。",
+    url: "https://tomokiota.com/ja/gallery/world",
+    type: "website",
+    locale: "ja_JP",
+  },
+};
 
 export default async function Page() {
   const galleries = await getFilteredPosts({ locale: "ja", dateOrder: "desc" });

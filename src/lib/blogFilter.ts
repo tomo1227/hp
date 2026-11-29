@@ -49,7 +49,7 @@ function getAllPostsFiles(dir: string): string[] {
   });
 }
 
-const getAllPosts = async ({ locale = "ja" }: PostFilterOptions = {}) => {
+const getAllPosts = cache(async ({ locale = "ja" }: PostFilterOptions = {}) => {
   const baseDir = postBaseDir(locale);
   const filePathList = getAllPostsFiles(baseDir);
 
@@ -66,52 +66,58 @@ const getAllPosts = async ({ locale = "ja" }: PostFilterOptions = {}) => {
   });
   const contents = await Promise.all(contentsPromise);
   return contents;
-};
+});
 
-export const getFilteredPosts = async ({
-  dateOrder = "desc",
-  locale = "ja",
-  category,
-  tag,
-  country,
-  timezone,
-  city,
-  region,
-}: PostFilterOptions = {}) => {
-  const contents = await getAllPosts({ locale });
+export const getFilteredPosts = cache(
+  async ({
+    dateOrder = "desc",
+    locale = "ja",
+    category,
+    tag,
+    country,
+    timezone,
+    city,
+    region,
+  }: PostFilterOptions = {}) => {
+    const contents = await getAllPosts({ locale });
 
-  const filteredContents = contents.filter(({ frontmatter }) => {
-    const matchesTag = tag ? frontmatter.tags?.includes(tag) : true;
-    const matchesCategory = category ? frontmatter.category === category : true;
-    const matchesCountry = country ? frontmatter.country === country : true;
-    const matchesTimezone = timezone ? frontmatter.timezone === timezone : true;
-    const matchesCity = city ? frontmatter.city === city : true;
-    const matchesRegion = region ? frontmatter.region === region : true;
+    const filteredContents = contents.filter(({ frontmatter }) => {
+      const matchesTag = tag ? frontmatter.tags?.includes(tag) : true;
+      const matchesCategory = category
+        ? frontmatter.category === category
+        : true;
+      const matchesCountry = country ? frontmatter.country === country : true;
+      const matchesTimezone = timezone
+        ? frontmatter.timezone === timezone
+        : true;
+      const matchesCity = city ? frontmatter.city === city : true;
+      const matchesRegion = region ? frontmatter.region === region : true;
 
-    return (
-      matchesTag &&
-      matchesCategory &&
-      matchesCountry &&
-      matchesTimezone &&
-      matchesCity &&
-      matchesRegion
-    );
-  });
+      return (
+        matchesTag &&
+        matchesCategory &&
+        matchesCountry &&
+        matchesTimezone &&
+        matchesCity &&
+        matchesRegion
+      );
+    });
 
-  const stampedContents = filteredContents.map((post) => ({
-    post,
-    timestamp: getJstTimestamp(post.frontmatter.date),
-  }));
-  const sortedContents = stampedContents
-    .sort((a, b) =>
-      dateOrder === "asc"
-        ? a.timestamp - b.timestamp
-        : b.timestamp - a.timestamp,
-    )
-    .map(({ post }) => post);
+    const stampedContents = filteredContents.map((post) => ({
+      post,
+      timestamp: getJstTimestamp(post.frontmatter.date),
+    }));
+    const sortedContents = stampedContents
+      .sort((a, b) =>
+        dateOrder === "asc"
+          ? a.timestamp - b.timestamp
+          : b.timestamp - a.timestamp,
+      )
+      .map(({ post }) => post);
 
-  return sortedContents;
-};
+    return sortedContents;
+  },
+);
 
 export const getPostBySlug = cache(
   async (slug: string, locale: Locale = "ja") => {
@@ -138,36 +144,38 @@ const searchPostMdxFile = (slug: string, locale: Locale = "ja") => {
   throw new Error(`File not found: ${slug}.mdx in ${baseDir}`);
 };
 
-export const getTags = async ({
-  dateOrder = "desc",
-  locale = "ja",
-  category,
-  country,
-  timezone,
-  city,
-  region,
-}: TagFilterOptions = {}) => {
-  const posts = await getFilteredPosts({
-    dateOrder: dateOrder,
-    locale: locale,
-    category: category,
-    country: country,
-    timezone: timezone,
-    city: city,
-    region: region,
-  });
-  const tags = posts.flatMap((post) => post.frontmatter.tags || []);
-  // 日本語ロケールでは翻訳後の表示名でソートする
-  const uniqueTags = [...new Set(tags.filter((tag) => tag))].sort((a, b) =>
-    locale === "ja"
-      ? jaTranslate(a).localeCompare(jaTranslate(b), "ja", {
-          sensitivity: "base",
-        })
-      : a.localeCompare(b),
-  );
+export const getTags = cache(
+  async ({
+    dateOrder = "desc",
+    locale = "ja",
+    category,
+    country,
+    timezone,
+    city,
+    region,
+  }: TagFilterOptions = {}) => {
+    const posts = await getFilteredPosts({
+      dateOrder: dateOrder,
+      locale: locale,
+      category: category,
+      country: country,
+      timezone: timezone,
+      city: city,
+      region: region,
+    });
+    const tags = posts.flatMap((post) => post.frontmatter.tags || []);
+    // 日本語ロケールでは翻訳後の表示名でソートする
+    const uniqueTags = [...new Set(tags.filter((tag) => tag))].sort((a, b) =>
+      locale === "ja"
+        ? jaTranslate(a).localeCompare(jaTranslate(b), "ja", {
+            sensitivity: "base",
+          })
+        : a.localeCompare(b),
+    );
 
-  return uniqueTags;
-};
+    return uniqueTags;
+  },
+);
 
 // export const getPostsByPage = (page: number, pageSize = 10) => {
 //     const posts = getPosts();
