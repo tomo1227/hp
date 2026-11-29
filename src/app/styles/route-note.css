@@ -1,0 +1,129 @@
+/* ============================================================
+   ルートノート デザイントークン
+   詳細: docs/design-doc/route-note-design-system.md
+
+   - 色・角丸・罫幅・モーション値はすべてこのファイルに集約する
+   - 新しいトークンが必要になったら、まずここに追加する
+   - このファイルの外で生の HEX / px 値を新規に書かないこと
+   ============================================================ */
+
+@theme {
+  /* ---------- 基本6色（コントラスト4.5:1 検証済み） ---------- */
+  /* 紙 — 明るい背景の基底 */
+  --color-paper: #f6f4ee;
+  /* 藍墨 — 本文・罫 */
+  --color-ink: #26333e;
+  /* 瑠璃 — 主アクセント: ルート・リンク・選択 */
+  --color-lapis: #2e5fa3;
+  /* 弁柄 — 副アクセント: 現在地・お気に入り */
+  --color-beryl: #a63b2a;
+  /* 薄海 — 水面・hover の控えめな色 */
+  --color-shallow: #c9d8e3;
+  /* 夜図 — 暗い背景の基底（地図・夜モード） */
+  --color-night: #101820;
+
+  /* ---------- 派生色（6基本色から混色・ペアで使う） ---------- */
+  --color-ink-soft: #52616d;
+  --color-ink-faint: #d8d3c8;
+  --color-surface: #fcfaf5;
+  --color-night-soft: #31404d;
+  --color-night-faint: #2a3742;
+  --color-night-paper: #d7dbe0;
+  --color-shallow-soft: #1b2631;
+  /* 瑠璃の深み — 瑠璃上の hover（瑠璃地・白文字の選択・主要アクション） */
+  --color-lapis-deep: #264c82;
+
+  /* ---------- フォント ---------- */
+  --font-sans: var(--font-geist-sans), var(--font-zen-gothic), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+  --font-display: var(--font-zen-antique), serif;
+  /* RockSalt — Header のワードマークとトップタイトルの2箇所のみ（新規使用はしない） */
+  --font-rootsalt: "RockSalt", cursive;
+
+  /* ---------- 角丸・罫（ルートノートはこの2値のみ） ---------- */
+  --radius-ds: 6px;
+  --border-width-ds: 1px;
+
+  /* ---------- モーション ---------- */
+  --duration-ds-instant: 80ms;
+  --duration-ds-fast: 160ms;
+  --duration-ds-base: 240ms;
+  --duration-ds-draw: 800ms;
+  --ease-ds-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ds-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- DEPARTURES — 発車標ときっぷ ---------- */
+  /* 夜 = 硝子越しの発車標の闇。単純な黒に寄せない */
+  --color-board: #0b1420;
+  --color-board-ink: #e8f0f6;
+  --color-board-soft: #6f8296;
+  --color-board-faint: #3b4a5c;
+  /* ドットが消灯している画素（行の帯がわずかに読れる明度差） */
+  --color-board-dot: #131f2e;
+  /* 深緑 — 発車表示（ゆき） */
+  --color-ga: #7fb069;
+  /* 線の青緑 — 区間表示（〜）・時刻 */
+  --color-aqua: #6bc5c8;
+  /* クリーム — 発車標の文字 */
+  --color-cream: #f0ead8;
+  /* きっぷ用紙と地紋、きっぷ上の墨 */
+  --color-ticket: #f7f0dc;
+  --color-ticket-grain: #e3d8ba;
+  --color-ticket-ink: #1f2b35;
+
+  /* 発車標オシレータ基準のモーション */
+  --duration-osr: 80ms;
+  --duration-osr-15: 120ms;
+  --duration-settle: 300ms;
+  --duration-flicker: 420ms;
+  --ease-flicker: steps(1);
+  /* きっぷが改札を通るときの紙の軽さ（exponential out） */
+  --ease-depart: cubic-bezier(0.16, 1, 0.3, 1);
+  /* スクロール連動の幾何学的な重さ */
+  --ease-mechanical: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* きっぷの形状 — 丸めない、面取りのみ */
+  --radius-ticket: 2px;
+  --radius-gate: 6px;
+  --radius-punch: 9px;
+
+  /* スペース — トラックの行間とセクションの呼吸 */
+  --space-track: 10px;
+  --space-section: 96px;
+
+  /* レイヤー — カーソルが最上面、改札がその下 */
+  --z-cursor: 90;
+  --z-board: 80;
+  --z-gate: 70;
+  --z-nav: 60;
+
+  /* ---------- ブレークポイント（Tailwind 標準の明記・上書きはしない） ---------- */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/* ---------- 暗色モード（切り替えはこの1箇所のみ） ----------
+   DEPARTURES: 夜はボードに溶け込む。紙がboardの闇になり、
+   瑠璃→青緑（aqua）、弁柄→深緑（ga）へ差し替わる。 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #0b1420;
+    --color-ink: #e8f0f6;
+    --color-ink-soft: #6f8296;
+    --color-ink-faint: #2a3742;
+    --color-surface: #131f2e;
+    --color-lapis: #6bc5c8;
+    --color-beryl: #7fb069;
+    --color-shallow: #1b2631;
+    --color-night: #0a0f15;
+    --color-night-soft: #1b2631;
+    --color-night-faint: #131b24;
+    --color-night-paper: #d7dbe0;
+    --color-shallow-soft: #22303d;
+    --color-lapis-deep: #4e9fa2;
+  }
+}

@@ -24,12 +24,12 @@ export default function Header() {
   return (
     <header
       className={
-        "text-center border-b px-4 mx-2 max-md:px-2 dark:border-gray-500 w-full h-16 tracking-widest dark:text-gray-100 flex justify-between items-center"
+        "text-center border-b border-ink-faint px-4 mx-2 max-md:px-2 w-full h-16 tracking-widest text-ink flex justify-between items-center"
       }
     >
-      <Link href="/" className="flex items-center">
+      <Link href="/" className="flex items-center" data-magnetic>
         <h2
-          className={`${rockSaltFont.className} font-semibold text-center text-xl px-3 max-md:text-sm`}
+          className={`${rockSaltFont.className} font-semibold text-center text-xl px-3 py-2 max-md:text-sm`}
         >
           Tomoki Ota
         </h2>
@@ -38,7 +38,9 @@ export default function Header() {
         <div className="flex gap-1 items-center text-sm font-medium pr-5 max-md:pr-2">
           <Link
             href={isJapanese ? "/ja/blogs" : "/en/blogs"}
-            className="hover:text-blue-500 cursor-pointer hover:underline"
+            data-magnetic
+            data-cursor-label="BLOG"
+            className="inline-flex items-center px-2 py-2 -mx-2 hover:text-lapis cursor-pointer hover:underline"
           >
             Blog
           </Link>
@@ -46,32 +48,38 @@ export default function Header() {
         <div className="flex gap-1 items-center text-sm font-medium pr-5 max-md:pr-2">
           <Link
             href={isJapanese ? "/ja/contact" : "/en/contact"}
-            className="hover:text-blue-500 cursor-pointer hover:underline"
+            data-magnetic
+            data-cursor-label="CONTACT"
+            className="inline-flex items-center px-2 py-2 -mx-2 hover:text-lapis cursor-pointer hover:underline"
           >
             Contact
           </Link>
         </div>
-        <div className="flex gap-1 items-center text-sm font-medium pr-5">
+        <div className="flex gap-1 items-center text-sm font-medium pr-5 max-md:pr-2">
           <button
             type="button"
             onClick={() => toggleLanguage("ja")}
+            data-magnetic
+            data-cursor-label="日本語"
             className={`${
               isJapanese
-                ? "text-red-500" // isJapaneseがtrueのとき赤色
-                : "hover:text-red-500" // falseのときホバーで赤色
-            } cursor-pointer hover:underline`}
+                ? "text-lapis font-semibold" // 現在の言語
+                : "hover:text-lapis" // ホバーで瑠璃色
+            } inline-flex items-center px-2 py-2 -mx-2 cursor-pointer hover:underline`}
           >
             JP
           </button>
-          <span className="text-gray-500 dark:text-gray-400">/</span>
+          <span className="text-ink-soft">/</span>
           <button
             type="button"
             onClick={() => toggleLanguage("en")}
+            data-magnetic
+            data-cursor-label="ENGLISH"
             className={`${
               !isJapanese
-                ? "text-red-500" // isJapaneseがtrueのとき赤色
-                : "hover:text-red-500" // falseのときホバーで赤色
-            } cursor-pointer hover:underline`}
+                ? "text-lapis font-semibold" // 現在の言語
+                : "hover:text-lapis" // ホバーで瑠璃色
+            } inline-flex items-center px-2 py-2 -mx-2 cursor-pointer hover:underline`}
           >
             EN
           </button>
@@ -80,13 +88,15 @@ export default function Header() {
           href="https://www.instagram.com/tomomon1227"
           target="_blank"
           rel="noopener noreferrer"
+          data-magnetic
+          data-cursor-label="INSTAGRAM"
         >
           <button
-            className="dark:text-white  h-10 w-10 flex justify-center rounded-xl transition-opacity hover:opacity-70 items-center"
+            className="h-10 w-10 flex justify-center rounded-[var(--radius-ds)] transition-colors hover:text-lapis items-center"
             type="button"
           >
             <svg
-              className="dark:stroke-white dark:fill-white"
+              className="fill-current stroke-current"
               width="35"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"

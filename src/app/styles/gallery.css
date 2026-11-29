@@ -98,7 +98,12 @@
 .cards-container {
   @apply relative grid justify-center items-center;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  gap: 14px;
+}
+
+.cards-container[data-entrance="ready"] .ds-phototicket {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .cards-container.is-1 {
@@ -107,50 +112,146 @@
 
 .cards-container.is-2 {
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 16px;
 }
 
 .cards-container.is-3 {
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .cards-container.is-4 {
   grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
 
 .cards-container.is-5 {
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  gap: 14px;
 }
 
 .cards-container.is-6 {
   grid-template-columns: repeat(6, 1fr);
-  gap: 5px;
+  gap: 8px;
 }
 
 .cards-container.is-7 {
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: 3px;
 }
 
+/* きっぷフォトカード — DEPARTURES 語彙 */
 .card {
-  @apply relative flex justify-center items-center text-black overflow-hidden;
-  /* height: 200px; */
-  background-color: #eee;
-  /* border-radius: 8px; */
+  @apply relative flex justify-center items-center overflow-hidden;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  border: var(--border-width-ds) solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  color: var(--color-ink);
   text-decoration: none;
   font-size: 24px;
   font-weight: 500;
-  /* max-width: 200px; */
+  transition:
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    transform var(--duration-ds-base) var(--ease-ds-out),
+    box-shadow var(--duration-ds-base) var(--ease-ds-out);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-night) 5%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+  opacity: 0;
+  transition: opacity var(--duration-ds-base) var(--ease-ds-out);
+}
+
+.card:hover {
+  border-color: var(--color-lapis);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--color-night) 30%, transparent),
+    0 14px 30px color-mix(in srgb, var(--color-night) 32%, transparent);
+}
+
+.card:hover::after {
+  opacity: 1;
 }
 
 .card-title {
-  @apply absolute bottom-0 left-0 w-full bg-black/70 text-white text-center text-lg py-2 opacity-0 transition-opacity duration-300;
+  @apply absolute bottom-0 left-0 w-full text-white text-center text-lg py-2 opacity-0;
+  background: color-mix(in srgb, var(--color-night) 72%, transparent);
+  transition: opacity var(--duration-ds-base) var(--ease-ds-out);
+}
+
+/* きっぷの半券（右端のミシン目スタブ）— 3列以上で表示 */
+.ds-phototicket__stub {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 5px 4px 8px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: var(--color-ink-soft);
+  background:
+    radial-gradient(
+      circle at 0 0,
+      transparent 4px,
+      color-mix(in srgb, var(--color-surface) 90%, transparent) 4px
+    );
+  border-left: 1px dashed color-mix(in srgb, var(--color-ink) 34%, transparent);
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-ink) 24%, transparent);
+  border-bottom-left-radius: var(--radius-ds);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-ds-base) var(--ease-ds-out),
+    transform var(--duration-ds-base) var(--ease-ds-out);
+}
+
+.ds-phototicket__no {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-lapis);
+}
+
+.ds-phototicket__destination {
+  max-width: 8ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.cards-container.is-1 .ds-phototicket__stub,
+.cards-container.is-2 .ds-phototicket__stub,
+.cards-container.is-3 .ds-phototicket__stub {
+  display: none;
 }
 
 .card:hover .card-title {
   @apply opacity-100;
+}
+
+/* ページネーション見出し — 発車標風のページ表示 */
+.gallery-pagination-headline {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--color-ink-soft);
+  margin-top: 2rem;
 }
 
 .gallery-list {
@@ -163,11 +264,15 @@
 }
 
 .gallery-tabs {
-  @apply inline-flex gap-1 rounded-full bg-slate-100 dark:bg-slate-800 p-1;
+  @apply inline-flex gap-1 p-1;
+  background: var(--color-shallow);
+  border-radius: var(--radius-ds);
 }
 
 .gallery-columns {
-  @apply inline-flex gap-1 rounded-full bg-slate-100 dark:bg-slate-800 p-1;
+  @apply inline-flex gap-1 p-1;
+  background: var(--color-shallow);
+  border-radius: var(--radius-ds);
 }
 
 .gallery-quick-links {
@@ -175,13 +280,19 @@
 }
 
 .gallery-quick-link {
-  @apply inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-slate-600;
+  @apply inline-flex items-center justify-center border;
   width: 2rem;
   height: 2rem;
   flex: 0 0 auto;
-  color: #334155;
-  background: #ffffff;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
+  background: var(--color-surface);
   text-decoration: none;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-quick-link svg {
@@ -189,17 +300,23 @@
 }
 
 .gallery-quick-link:hover {
-  background: #f1f5f9;
+  background: var(--color-shallow);
 }
 
 .gallery-filter-toggle {
-  @apply hidden rounded-full border border-slate-300 dark:border-slate-600;
+  @apply hidden border;
   width: 2rem;
   height: 2rem;
   padding: 0;
   line-height: 1;
-  color: #334155;
-  background: #ffffff;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-filter-toggle > span {
@@ -213,54 +330,83 @@
 }
 
 .gallery-filter-toggle:hover {
-  background: #f1f5f9;
+  background: var(--color-shallow);
 }
 
 .gallery-column-button {
-  @apply text-xs font-semibold px-3 py-1.5 rounded-full transition-colors;
-  color: #475569;
-}
-
-.gallery-column-button.is-active {
-  @apply text-white;
-  background: #0ea5e9;
+  @apply text-xs font-semibold px-3 py-1.5;
+  border-radius: var(--radius-ds);
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-column-button:hover {
-  @apply text-white;
-  background: rgba(14, 165, 233, 0.7);
+  background: var(--color-surface);
+}
+
+.gallery-column-button.is-active {
+  background: var(--color-lapis);
+  color: var(--color-paper);
+}
+
+.gallery-column-button.is-active:hover {
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 
 .gallery-tab-button {
-  @apply text-xs font-semibold px-3 py-1.5 rounded-full transition-colors;
-  color: #475569;
-}
-
-.gallery-tab-button.is-active {
-  @apply text-white;
-  background: #fb923c;
+  @apply text-xs font-semibold px-3 py-1.5;
+  border-radius: var(--radius-ds);
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-tab-button:hover {
-  @apply text-white;
-  background: rgba(251, 146, 60, 0.7);
+  background: var(--color-surface);
+}
+
+.gallery-tab-button.is-active {
+  background: var(--color-lapis);
+  color: var(--color-paper);
+}
+
+.gallery-tab-button.is-active:hover {
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .gallery-tag-filter {
-  @apply inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-200;
+  @apply inline-flex items-center gap-2 text-xs font-semibold;
+  color: var(--color-ink-soft);
+  letter-spacing: 0.01em;
 }
 
 .gallery-tag-select {
-  @apply text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700;
-  color: #475569;
+  @apply text-xs font-semibold px-3 py-1.5 border;
+  border-radius: var(--radius-ds);
+  background: var(--color-paper);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
   min-width: 130px;
   white-space: nowrap;
+  transition: border-color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.gallery-tag-select:hover {
+  border-color: var(--color-ink);
 }
 
 .gallery-filter-panel {
-  @apply inline-flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80;
-  backdrop-filter: blur(4px);
+  @apply inline-flex items-center gap-2 border;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  background: var(--color-surface);
   padding: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -274,19 +420,23 @@
 }
 
 .gallery-filter-reset {
-  @apply text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600;
-  color: #334155;
-  background: #f8fafc;
+  @apply text-xs font-semibold px-3 py-1.5 border;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  letter-spacing: 0.01em;
   white-space: nowrap;
+  transition: background-color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-filter-reset:hover {
-  background: #e2e8f0;
+  background: var(--color-shallow);
 }
 
 .gallery-empty {
   @apply text-center text-sm;
-  color: #94a3b8;
+  color: var(--color-ink-soft);
 }
 
 .gallery-pagination {
@@ -295,57 +445,72 @@
 }
 
 .gallery-pagination-arrow {
-  @apply px-4 py-2 rounded-full border border-slate-300 dark:border-slate-600 font-semibold;
-  color: #334155;
-  background: #ffffff;
-  transition: background 0.2s, color 0.2s;
+  @apply px-4 py-2 border font-semibold;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-pagination-arrow:hover:not(:disabled) {
-  background: #e2e8f0;
+  background: var(--color-shallow);
 }
 
 .gallery-pagination-arrow:disabled {
-  @apply cursor-not-allowed;
-  color: #94a3b8;
-  background: #f8fafc;
+  @apply cursor-not-allowed opacity-50;
+  color: var(--color-ink);
+  background: var(--color-paper);
 }
 
 .gallery-pagination-compact {
   @apply inline-flex items-center gap-2 font-semibold;
-  color: #334155;
+  color: var(--color-ink);
 }
 
 .gallery-pagination-select {
-  @apply px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600;
-  background: #ffffff;
+  @apply px-2.5 py-1.5 border;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .gallery-pagination-total {
-  color: #64748b;
+  color: var(--color-ink-soft);
 }
 
 .gallery-pagination-ellipsis {
   @apply px-1;
-  color: #94a3b8;
+  color: var(--color-ink-soft);
 }
 
 .gallery-pagination-page {
-  @apply px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600;
+  @apply px-3 py-2 border;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
   min-width: 2.25rem;
-  background: #ffffff;
-  color: #334155;
-  transition: all 0.2s;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .gallery-pagination-page:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: var(--color-shallow);
 }
 
 .gallery-pagination-page.is-active {
-  border-color: #0284c7;
-  color: #0284c7;
-  background: #e0f2fe;
+  border-color: var(--color-lapis);
+  background: var(--color-lapis);
+  color: var(--color-paper);
   @apply font-bold;
 }
 
@@ -375,6 +540,13 @@
   .cards-container.is-7 {
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
+  }
+  .ds-phototicket__stub {
+    display: none;
+  }
+  .gallery-pagination-headline {
+    margin-top: 1.25rem;
+    letter-spacing: 0.1em;
   }
   #gallery-contents{
     @apply mx-0;
@@ -418,6 +590,40 @@
   }
 }
 
+.card:focus-visible,
+.gallery-quick-link:focus-visible,
+.gallery-filter-toggle:focus-visible,
+.gallery-filter-reset:focus-visible,
+.gallery-pagination-arrow:focus-visible,
+.gallery-pagination-page:focus-visible {
+  outline: 2px solid var(--color-lapis);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-title,
+  .gallery-quick-link,
+  .gallery-filter-toggle,
+  .gallery-column-button,
+  .gallery-tab-button,
+  .gallery-tag-select,
+  .gallery-filter-reset,
+  .gallery-pagination-arrow,
+  .gallery-pagination-page {
+    transition-duration: 0.01ms;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .cards-container[data-entrance="ready"] .ds-phototicket {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 #gallery {
   @apply mx-6;
 }
@@ -427,7 +633,9 @@
 }
 
 #gallery-title {
-  @apply text-center leading-tight text-2xl mb-0 font-bold flex justify-center flex-wrap max-md:text-2xl text-gray-400 dark:text-gray-500;
+  @apply text-center leading-tight text-2xl mb-0 font-bold flex justify-center flex-wrap max-md:text-2xl;
+  font-family: var(--font-display);
+  color: var(--color-ink);
 }
 
 #gallery-layout{

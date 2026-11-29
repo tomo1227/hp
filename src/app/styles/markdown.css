@@ -1,5 +1,5 @@
 .markdown {
-  @apply dark:text-gray-100 break-words box-border tracking-wide;
+  @apply text-ink break-words box-border tracking-[0.01em];
 }
 
 .markdown > * + * {
@@ -38,47 +38,32 @@
 .markdown h3{
   @apply w-full;
 }
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(to right, #ff653f, #feb47b);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-
 .markdown h1 {
-  @apply leading-tight text-4xl mb-0 mt-6 pb-2 font-bold text-center;
+  @apply leading-tight text-4xl mb-0 mt-6 pb-2 font-display font-bold text-center;
 }
 
-html:not(.dark) .markdown h2 {
-  @apply leading-tight text-2xl mb-4 mt-6 pb-2 font-bold bg-amber-500 p-2 rounded;
+.markdown h2 {
+  @apply leading-tight text-2xl mb-4 mt-6 pb-2 p-2 font-display font-bold text-ink border-b border-ink-faint;
 }
 
-html.dark .markdown h2 {
-  @apply leading-tight text-2xl mb-4 mt-6 pb-2 font-bold bg-amber-600 p-2 rounded;
-}
-
-html:not(.dark) .markdown h3 {
-  @apply leading-snug text-lg mb-4 mt-6 font-bold border border-amber-500 border-l-8 border-l-amber-500 p-1;
-}
-html.dark .markdown h3 {
-  @apply leading-snug text-lg mb-4 mt-6 font-bold border border-amber-600 border-l-8 border-l-amber-500 p-1;
+.markdown h3 {
+  @apply leading-snug text-lg mb-4 mt-6 p-1 pl-3 font-display font-bold text-ink border-l border-ink-faint;
 }
 
 .markdown h4 {
-  @apply leading-none text-base mb-4 mt-6;
+  @apply leading-none text-base mb-4 mt-6 font-display;
 }
 
 .markdown h5 {
-  @apply leading-tight text-sm font-semibold mb-4 mt-6;
+  @apply leading-tight text-sm font-semibold mb-4 mt-6 font-display;
 }
 
 .markdown h6 {
-  @apply leading-tight text-sm font-semibold text-gray-600 mb-4 mt-6;
+  @apply leading-tight text-sm font-semibold text-ink-soft mb-4 mt-6;
 }
 
 .markdown blockquote {
-  @apply text-sm border-l-4 border-gray-300 pl-4 pr-4 text-gray-600 dark:text-gray-300;
+  @apply text-sm border-l-4 border-ink-faint pl-4 pr-4 text-ink-soft;
 }
 
 .markdown pre code {
@@ -86,7 +71,8 @@ html.dark .markdown h3 {
 }
 
 .markdown .code-block pre {
-  @apply p-4 rounded-lg overflow-x-auto text-sm leading-relaxed;
+  @apply p-4 overflow-x-auto text-sm leading-relaxed;
+  border-radius: var(--radius-ds);
   background: var(--shiki-background);
 }
 
@@ -112,11 +98,12 @@ html.dark .markdown h3 {
 }
 
 .markdown kbd {
-  @apply text-xs inline-block rounded-sm border px-1 py-5 align-middle font-normal font-mono shadow-sm;
+  @apply text-xs inline-block border px-1 py-5 align-middle font-normal font-mono;
+  border-radius: var(--radius-ds);
 }
 
 .markdown table {
-  @apply text-base border-gray-600;
+  @apply text-base border-ink-faint;
 }
 
 .markdown th {
@@ -129,15 +116,19 @@ html.dark .markdown h3 {
 
 /* Override pygments style background color. */
 .markdown .highlight pre {
-  @apply bg-gray-100!;
+  @apply bg-surface!;
 }
 
 html.dark .markdown .accordion-header {
   @apply p-2;
 }
 
-html.dark .markdown .accordion-header:hover {
-  @apply text-fuchsia-300;
+.markdown .accordion-header {
+  transition: color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.markdown .accordion-header:hover {
+  @apply text-lapis;
 }
 
 .source {
@@ -149,22 +140,15 @@ html.dark .markdown .accordion-header:hover {
 }
 
 .sr-only {
-  @apply border-t border-gray-300 my-3;
+  @apply border-t border-ink-faint my-3;
 }
 
-html:not(.dark) .markdown .note {
-  @apply flex items-start p-2 bg-[#bdff8b] rounded-[20px] my-2;
-}
-
-html.dark .markdown .note {
-  @apply flex items-start p-2 bg-[#2B6300] rounded-[20px] my-2;
+.markdown .note {
+  @apply flex items-start p-2 my-2 bg-shallow text-ink;
+  border-radius: var(--radius-ds);
 }
 .markdown .note svg path {
-  fill: #067c06;
-}
-
-html.dark .markdown .note svg path {
-  fill: #76fe76;
+  fill: var(--color-lapis);
 }
 
 .markdown .note svg {
@@ -187,15 +171,15 @@ html.dark .markdown .note svg path {
 }
 
 .markdown .paid-summary {
-  @apply text-base leading-7 my-4 text-gray-600 dark:text-gray-300;
+  @apply text-base leading-7 my-4 text-ink-soft;
 }
 
 .markdown .paid-locked {
   position: relative;
   margin: 1.5rem auto;
-  border: 1px solid var(--blog-stroke);
-  border-radius: 20px;
-  background: var(--blog-paper);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  background: var(--color-surface);
   overflow: hidden;
   width: min(100%, 860px);
 }
@@ -213,18 +197,12 @@ html.dark .markdown .note svg path {
 .markdown .paid-line {
   height: 14px;
   margin-bottom: 12px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #d6dde8 0%, #eef2f7 100%);
+  border-radius: var(--radius-ds);
+  background: var(--color-shallow);
 }
 
 .markdown .paid-line.short {
   width: 60%;
-}
-
-@media (prefers-color-scheme: dark) {
-  .markdown .paid-line {
-    background: linear-gradient(90deg, #1f2937 0%, #374151 100%);
-  }
 }
 
 .markdown .paid-overlay {
@@ -237,14 +215,7 @@ html.dark .markdown .note svg path {
   gap: 10px;
   padding: 28px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(2px);
-}
-
-@media (prefers-color-scheme: dark) {
-  .markdown .paid-overlay {
-    background: rgba(15, 23, 42, 0.7);
-  }
+  background: var(--color-surface);
 }
 
 .markdown .paid-title {
@@ -255,7 +226,7 @@ html.dark .markdown .note svg path {
 
 .markdown .paid-description {
   margin: 0;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .markdown .paid-button {
@@ -263,17 +234,21 @@ html.dark .markdown .note svg path {
   align-items: center;
   justify-content: center;
   padding: 10px 18px;
-  border-radius: 999px;
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
   font-weight: 600;
-  background: var(--blog-ink);
-  color: #ffffff;
+  background: var(--color-lapis);
+  color: var(--color-paper);
   text-decoration: none;
-  @apply dark:text-gray-600;
+  transition:
+    color var(--duration-ds-fast) var(--ease-ds-out),
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
-
 .markdown .paid-button:hover {
-  opacity: 0.85;
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .markdown .paid-actions {
@@ -285,30 +260,35 @@ html.dark .markdown .note svg path {
 
 .markdown .paid-button-secondary {
   background: transparent;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-faint);
+}
+
+.markdown .paid-button-secondary:hover {
+  background: var(--color-shallow);
 }
 
 /* テーブル */
 .markdown table {
-  @apply text-sm border-gray-600 w-full border-collapse overflow-hidden rounded-xs max-md:text-xs;
+  @apply text-sm border-ink-faint w-full border-collapse overflow-hidden max-md:text-xs;
+  border-radius: var(--radius-ds);
   min-width: 700px;
 }
 
 .markdown th {
-  @apply border px-1 py-2 bg-indigo-300 text-gray-800 dark:bg-gray-700 dark:text-gray-100 max-md:px-1;
+  @apply border border-ink-faint px-1 py-2 bg-shallow text-ink max-md:px-1;
 }
 
 .markdown td {
-  @apply border px-1 py-2 border-t border-indigo-300 text-gray-700 dark:border-gray-600 dark:text-gray-200 max-md:px-1;
+  @apply border border-ink-faint px-1 py-2 border-t text-ink max-md:px-1;
 }
 
 .markdown tbody tr:nth-child(even) {
-  @apply bg-indigo-100 dark:bg-gray-800;
+  @apply bg-surface;
 }
 
 .markdown tbody tr:nth-child(odd) {
-  @apply bg-white dark:bg-gray-900;
+  @apply bg-paper;
 }
 
 .table-wrapper {

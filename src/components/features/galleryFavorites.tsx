@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { initGalleryTicketEntrance } from "@/components/ui/departures/galleryEntrance";
 import { rgbDataURL } from "@/lib/blurImage";
 import {
   jaTranslate,
@@ -271,6 +272,15 @@ export const GalleryFavoritesTabs = ({
   const DEFAULT_ITEMS_PER_PAGE_DESKTOP = 40;
   const DEFAULT_ITEMS_PER_PAGE_MOBILE = 30;
   const [page, setPage] = useState(1);
+  // きっぷエントランス（初回マウントのみ・列/ページ変更では再発火しない）
+  const listRef = useRef<HTMLDivElement>(null);
+  const hasEntranceRun = useRef(false);
+  useEffect(() => {
+    if (hasEntranceRun.current) return;
+    hasEntranceRun.current = true;
+    const cleanup = initGalleryTicketEntrance(listRef.current);
+    return cleanup;
+  }, []);
 
   // デバイス幅でITEMS_PER_PAGEを調整
   useEffect(() => {
@@ -491,7 +501,7 @@ export const GalleryFavoritesTabs = ({
   };
 
   return (
-    <div className="gallery-list">
+    <div className="gallery-list" ref={listRef}>
       <div className="gallery-list-header">
         <div className="gallery-tabs">
           <button
@@ -691,12 +701,18 @@ export const GalleryFavoritesTabs = ({
         <>
           <section
             className={`cards-container${columns ? ` is-${columns}` : ""}`}
+            data-entrance={hasEntranceRun.current ? undefined : "ready"}
+            aria-busy={false}
           >
-            {pagedItems.map((gallery) => (
+            {pagedItems.map((gallery, index) => (
               <Link
-                className="card"
+                className="card ds-phototicket"
                 key={gallery.slug}
                 href={`/${gallery.locale}/gallery/${gallery.slug}`}
+                data-magnetic=""
+                data-cursor-label={locale === "ja" ? "旅の記録" : "EXPEDITION"}
+                aria-label={gallery.title}
+                data-index={index}
               >
                 <Image
                   src={gallery.image}
@@ -709,12 +725,25 @@ export const GalleryFavoritesTabs = ({
                   blurDataURL={rgbDataURL(192, 192, 192)}
                 />
                 <div className="card-title">{gallery.title}</div>
+                <span className="ds-phototicket__stub" aria-hidden="true">
+                  <span className="ds-phototicket__no">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="ds-phototicket__destination">
+                    {gallery.title}
+                  </span>
+                </span>
               </Link>
             ))}
           </section>
           {/* ページネーションUI（デザイン改善） */}
           {totalPages > 1 && (
-            <nav className="gallery-pagination" aria-label="ページネーション">
+            <div className="gallery-pagination-headline" aria-hidden="true">
+              {pageLabel}
+            </div>
+          )}
+          {totalPages > 1 && (
+            <nav className="gallery-pagination" aria-label={pageLabel}>
               <button
                 type="button"
                 className="gallery-pagination-arrow"

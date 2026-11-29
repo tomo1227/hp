@@ -1,0 +1,510 @@
+/* ============================================================
+   DEPARTURES — 発車標ときっぷ ワールド（プリミティブ層）
+   トークンは route-note.css の @theme に集約（同ファイルの規約）。
+   詳細: docs/design-doc/departures-design-system.md
+
+   責務の分割（Motion Architecture）:
+   - GSAP     : スクロール演出・文字演出・ピン留め・頁遷移の時間軸
+   - CSS      : hover / transition / 軽量アニメーション / 状態
+   - canvas2d : 発車標ホールの粒子（1要素1エンジン。併用しない）
+   - React    : 状態・イベント・フォーカス管理
+   ============================================================ */
+
+/* ---------- ボード（発車標パネル） ---------- */
+.board {
+  position: relative;
+  background: var(--color-board);
+  color: var(--color-board-ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 硝子越しの質感: 上からの柔らかい光と縁の減光 */
+.board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in oklab, var(--color-board-ink) 8%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      130% 110% at 50% 115%,
+      color-mix(in oklab, var(--color-night) 72%, transparent),
+      transparent 60%
+    );
+}
+
+/* スキャンライン（静的。発車標の走査線の記憶） */
+.board__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    color-mix(in oklab, var(--color-board-faint) 38%, transparent) 3px 4px
+  );
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- 発車標の行 ---------- */
+.board-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  align-items: baseline;
+  gap: 0.75em 1.25em;
+  padding: 0.55em 0.9em;
+  border-radius: var(--radius-gate);
+  transition: background var(--duration-osr-15) var(--ease-ds-out);
+}
+
+@media (hover: hover) {
+  .board-row:hover {
+    background: color-mix(in oklab, var(--color-board-ink) 6%, transparent);
+  }
+}
+
+.board-row__time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-aqua);
+  letter-spacing: 0.04em;
+}
+
+.board-row__dest {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-cream);
+  letter-spacing: 0.06em;
+  min-width: 0;
+}
+
+.board-row__status {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  color: var(--color-ga);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+/* 発車の瞬間だけ点滅（1頁1要素まで） */
+.board-row__status[data-flicker="true"] {
+  animation: ds-flicker var(--duration-flicker) var(--ease-flicker) infinite;
+}
+
+/* 行がリンクのときの体裁（travel の旅程表など） */
+.board__heading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--color-board-soft);
+  padding: 0.35rem 0.9rem 0.3rem;
+}
+
+.board-row--link {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+}
+
+.board-row--link:focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 2px;
+}
+
+@keyframes ds-flicker {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- フラップ文字（点字セル） ---------- */
+.flap {
+  display: inline-block;
+  min-width: 1ch;
+  text-align: center;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--color-board-dot) 82%, transparent);
+  box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--color-night) 65%, transparent);
+}
+
+/* 複数行テキストではセルを付与しない */
+.flap--plain {
+  background: none;
+  box-shadow: none;
+}
+
+/* ---------- きっぷ ---------- */
+/* 半円の切り込み（ミシン目）+ 打ち抜き。mask で周辺部のみくり抜き,
+   影は drop-shadow で切り込みの輪郭に追従させる */
+.ds-ticket {
+  --notch-y: 50%;
+  position: relative;
+  color: var(--color-ticket-ink);
+  background:
+    radial-gradient(var(--color-ticket-grain) 0.5px, transparent 0.6px) 0 0 / 7px
+      7px,
+    linear-gradient(
+      color-mix(in oklab, var(--color-ticket) 92%, var(--color-ticket-ink)),
+      var(--color-ticket)
+    );
+  border-radius: var(--radius-ticket);
+  -webkit-mask-image: radial-gradient(
+      circle var(--radius-punch) at 0 var(--notch-y),
+      transparent 97%,
+      #000 100%
+    ),
+    radial-gradient(
+      circle var(--radius-punch) at 100% var(--notch-y),
+      transparent 97%,
+      #000 100%
+    );
+  mask-image: radial-gradient(
+      circle var(--radius-punch) at 0 var(--notch-y),
+      transparent 97%,
+      #000 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  filter: drop-shadow(
+      0 1px 1px color-mix(in oklab, var(--color-night) 30%, transparent)
+    )
+    drop-shadow(
+      0 14px 30px color-mix(in oklab, var(--color-night) 32%, transparent)
+    );
+}
+
+/* ミシン目（破線）: 切り込み同士を結ぶ畳み線 */
+.ds-ticket__perf {
+  border-left: 1px dashed
+    color-mix(in oklab, var(--color-ticket-ink) 34%, transparent);
+}
+
+/* きっぷの帯（宛名欄の下線） */
+.ds-ticket__rule {
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--color-ticket-ink) 24%, transparent);
+}
+
+/* きっぷリンク: hover でほんのり持ち上がる（紙の軽さ） */
+@media (hover: hover) {
+  .ds-ticket--link {
+    transition: filter var(--duration-ds-base) var(--ease-depart),
+      transform var(--duration-ds-base) var(--ease-depart);
+  }
+  .ds-ticket--link:hover {
+    transform: translateY(-2px);
+  }
+  .ds-ticket--link:active {
+    transform: translateY(0);
+    transition-duration: var(--duration-ds-instant);
+  }
+}
+
+/* きっぷ内テキスト */
+.ds-ticket__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: color-mix(in oklab, var(--color-ticket-ink) 62%, transparent);
+}
+
+.ds-ticket__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ticket-ink);
+}
+
+/* ---------- 改札（頁遷移オーバーレイの面） ---------- */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-gate);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.gate[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gate__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--color-board);
+  transform: translateX(101%);
+  will-change: transform;
+}
+
+/* ---------- カスタムカーソル（pointer: fine のみで出現） ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--color-lapis);
+}
+
+.cursor__ring {
+  width: 34px;
+  height: 22px;
+  margin: -11px 0 0 -17px;
+  border: 1px solid color-mix(in oklab, var(--color-lapis) 75%, transparent);
+  border-radius: var(--radius-ticket);
+  transition: width var(--duration-ds-fast) var(--ease-ds-out),
+    height var(--duration-ds-fast) var(--ease-ds-out),
+    margin var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.cursor[data-label] .cursor__ring {
+  width: 58px;
+  height: 34px;
+  margin: -17px 0 0 -29px;
+  background: color-mix(in oklab, var(--color-lapis) 12%, transparent);
+  border-color: var(--color-lapis);
+}
+
+.cursor__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--color-ink);
+  opacity: 0;
+  transition: opacity var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.cursor[data-label] .cursor__label {
+  opacity: 1;
+}
+
+/* ---------- 紙の粒子（SVG ノイズの静的オーバーレイ） ---------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ---------- セクションの呼吸 ---------- */
+.ds-section {
+  padding-block: var(--space-section);
+}
+
+/* ============================================================
+   Hero — 発車標ホール（「/」だけの暗い世界）
+   body は紙のまま、hero だけが板の暗闇に沈む。
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  background: var(--color-board);
+  color: var(--color-board-ink);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-ticket);
+  box-shadow:
+    0 1px 0
+      color-mix(in oklab, var(--color-board-ink) 10%, transparent) inset,
+    0 18px 50px -24px
+      color-mix(in oklab, var(--color-night) 65%, transparent);
+}
+
+.hero__stage {
+  position: relative;
+  min-height: 72svh;
+  display: flex;
+  align-items: center;
+  padding: var(--space-track) clamp(1rem, 4vw, 3rem);
+}
+
+.hero__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hero__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: color-mix(in oklab, var(--color-board-soft) 85%, transparent);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  color: var(--color-board-ink);
+  max-width: 20ch;
+}
+
+.hero__char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: end;
+}
+
+.hero__board {
+  border: 1px solid
+    color-mix(in oklab, var(--color-board-faint) 80%, transparent);
+  border-radius: var(--radius-gate);
+  overflow: hidden;
+}
+
+.hero__ticket {
+  position: relative;
+}
+
+.hero__ticket-link {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-ticket);
+  border: 1px solid
+    color-mix(in oklab, var(--color-board-faint) 70%, transparent);
+  box-shadow: 0 12px 30px -18px
+    color-mix(in oklab, var(--color-night) 80%, transparent);
+  transition: transform var(--duration-ds-base) var(--ease-depart),
+    filter var(--duration-ds-base) var(--ease-depart);
+}
+
+.hero__ticket-link:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+}
+
+.hero__ticket-link:active {
+  transform: translateY(0);
+  transition-duration: var(--duration-ds-instant);
+}
+
+.hero__ticket-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__ticket-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5em 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--color-board-ink);
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 78%, transparent),
+    transparent
+  );
+}
+
+/* ============================================================
+   Reduced motion: 点滅と遷移演出を即時化
+   ============================================================ */
+/* ---------- travel: 発車標の旅程表 ---------- */
+.travel-board {
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: var(--radius-gate);
+  overflow: hidden;
+}
+
+.travel-board .board {
+  padding: 1.1rem 0.6rem 1.3rem;
+}
+
+.travel-board .board__heading {
+  padding: 0 0.9rem 0.55rem;
+  color: var(--color-board-soft);
+}
+
+.travel-board .board-row {
+  grid-template-columns: 7.5em 1fr auto;
+}
+
+.travel-board .board-row__time {
+  font-size: 0.8rem;
+}
+
+.travel-board .board-row__status {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .travel-board .board-row {
+    grid-template-columns: 1fr;
+    gap: 0.15em 0;
+    padding: 0.7em 0.9em;
+  }
+
+  .travel-board .board-row__time {
+    font-size: 0.72rem;
+  }
+
+  .travel-board .board-row__status {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-row__status[data-flicker="true"] {
+    animation: none;
+  }
+  .ds-ticket--link,
+  .cursor__ring {
+    transition: none;
+  }
+  .gate__panel {
+    transform: none;
+  }
+  .hero__ticket-link {
+    transition: none;
+  }
+}

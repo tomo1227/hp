@@ -1,0 +1,406 @@
+/* ============================================================
+   ルートノート コンポーネントプリミティブ（.ds-* 名前空間）
+   詳細: docs/design-doc/route-note-design-system.md
+
+   - トークンは src/app/styles/route-note.css に一元管理
+   - 色は必ずトークン変数で指定する（生の HEX は書かない）
+   - 影は使わない。階層は 1px 罫と paper/surface の色差で示す
+   - hover で変えるのは色だけ（スケール・影は禁止）
+   - .ds-* には font-family を明示する（既存 body の指定を引き継ぐため）
+   ============================================================ */
+
+/* ---------- 共通: フォント・フォーカス ---------- */
+
+.ds-btn,
+.ds-field,
+.ds-card,
+.ds-chip,
+.ds-spinner,
+.ds-rowlist,
+.ds-nav {
+  font-family: var(--font-sans);
+}
+
+:where(.ds-btn, .ds-field__control, .ds-chip--interactive, .ds-card--interactive, .ds-row, .ds-nav__link):focus-visible {
+  outline: 2px solid var(--color-lapis);
+  outline-offset: 2px;
+}
+
+/* ---------- Button ---------- */
+
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: var(--border-width-ds) solid transparent;
+  border-radius: var(--radius-ds);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.ds-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* primary — 瑠璃地・白文字。主要アクション 1 画面 1 つ */
+.ds-btn--primary {
+  background-color: var(--color-lapis);
+  border-color: var(--color-lapis);
+  color: var(--color-paper);
+}
+
+.ds-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-lapis-deep);
+  border-color: var(--color-lapis-deep);
+}
+
+/* secondary — 紙地 + 1px 罫 */
+.ds-btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.ds-btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-shallow);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* ghost — 透過・hover で薄海 */
+.ds-btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-lapis);
+}
+
+.ds-btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-shallow);
+  color: var(--color-ink);
+}
+
+/* size — sm 32px / md 40px / lg 48px */
+.ds-btn--sm {
+  height: 32px;
+}
+
+.ds-btn--md {
+  height: 40px;
+}
+
+.ds-btn--lg {
+  height: 48px;
+}
+
+/* loading — 押下中。回転は transform のみ */
+.ds-btn[aria-busy="true"] {
+  cursor: default;
+}
+
+.ds-btn[aria-busy="true"] .ds-btn-spinner {
+  display: inline-block;
+}
+
+.ds-btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ds-btn-spin var(--duration-ds-base) linear infinite;
+}
+
+@keyframes ds-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- フォームフィールド ---------- */
+
+.ds-field {
+  display: block;
+}
+
+.ds-field__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.ds-field__label[data-required]::after {
+  content: " *";
+}
+
+.ds-field__control {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background-color: var(--color-paper);
+  border: var(--border-width-ds) solid var(--color-ink);
+  border-radius: var(--radius-ds);
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  color: var(--color-ink);
+  transition:
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    background-color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+textarea.ds-field__control {
+  height: auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+select.ds-field__control {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%),
+    linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 13px) calc(50% - 2px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+.ds-field__control::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.ds-field__control:hover {
+  border-color: var(--color-ink);
+}
+
+.ds-field__control:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* エラー — 罫が弁柄になり、メッセージはフィールド直下に出る */
+.ds-field__control[aria-invalid="true"] {
+  border-color: var(--color-beryl);
+}
+
+.ds-field__error {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-beryl);
+}
+
+.ds-field__error:empty {
+  display: none;
+}
+
+/* ---------- Card ---------- */
+
+.ds-card {
+  box-sizing: border-box;
+  padding: 24px;
+  background-color: var(--color-surface);
+  border: var(--border-width-ds) solid var(--color-ink);
+  border-radius: var(--radius-ds);
+  color: var(--color-ink);
+}
+
+a.ds-card {
+  text-decoration: none;
+}
+
+.ds-card--interactive {
+  transition:
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.ds-card--interactive:hover {
+  border-color: var(--color-lapis);
+  color: var(--color-lapis);
+}
+
+/* ---------- Chip ---------- */
+
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 4px 12px;
+  background-color: transparent;
+  border: var(--border-width-ds) solid var(--color-ink);
+  border-radius: var(--radius-ds);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.ds-chip--interactive {
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.ds-chip--interactive:hover {
+  background-color: var(--color-shallow);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* selected — 瑠璃地・白文字 */
+.ds-chip--selected {
+  background-color: var(--color-lapis);
+  border-color: var(--color-lapis);
+  color: var(--color-paper);
+}
+
+.ds-chip--selected.ds-chip--interactive:hover {
+  background-color: var(--color-lapis-deep);
+  border-color: var(--color-lapis-deep);
+}
+
+/* ---------- Spinner ---------- */
+
+.ds-spinner {
+  display: inline-block;
+  border: 2px solid var(--color-shallow);
+  border-top-color: var(--color-lapis);
+  border-radius: 50%;
+  animation: ds-spin var(--duration-ds-base) linear infinite;
+}
+
+.ds-spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.ds-spinner--md {
+  width: 24px;
+  height: 24px;
+}
+
+.ds-spinner--lg {
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 行リスト ---------- */
+
+.ds-rowlist {
+  border-top: var(--border-width-ds) solid var(--color-ink);
+}
+
+.ds-rowlist a.ds-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 8px;
+  border-bottom: var(--border-width-ds) solid var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.ds-rowlist a.ds-row:hover {
+  color: var(--color-lapis);
+}
+
+/* hover で `>` を出す（消したり出したりで行の高さは変わらない） */
+.ds-rowlist a.ds-row::after {
+  content: "›";
+  visibility: hidden;
+}
+
+.ds-rowlist a.ds-row:hover::after {
+  visibility: visible;
+}
+
+/* ---------- ナビゲーション ---------- */
+
+.ds-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ds-nav a.ds-nav__link {
+  display: inline-block;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--color-ink);
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--duration-ds-fast) var(--ease-ds-out),
+    border-color var(--duration-ds-fast) var(--ease-ds-out);
+}
+
+.ds-nav a.ds-nav__link:hover {
+  color: var(--color-lapis);
+}
+
+/* 現在位置 — aria-current で持つ（色だけに頼らない） */
+.ds-nav a.ds-nav__link[aria-current="page"] {
+  color: var(--color-lapis);
+  border-bottom-color: var(--color-lapis);
+}
+
+/* ---------- モーション低減 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn,
+  .ds-btn-spinner,
+  .ds-field__control,
+  .ds-card--interactive,
+  .ds-chip--interactive,
+  .ds-spinner,
+  .ds-rowlist a.ds-row,
+  .ds-nav a.ds-nav__link {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

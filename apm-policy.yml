@@ -16,7 +16,9 @@ dependencies:
     - github.com/anthropics/**
     - github.com/openai/**
     - github.com/vercel-labs/**
-  deny: []
+    - github.com/nextlevelbuilder/ui-ux-pro-max-skill/**
+    - github.com/pbakaus/impeccable/**
+    - github.com/Leonxlnx/taste-skill/**
   require_pinned_constraint: true
   max_depth: 20
 

@@ -8,6 +8,18 @@ dependencies:
     - microsoft/apm/packages/apm-guide#v0.36.0
     - github/awesome-copilot/skills/git-commit#f10fdb8b2660ce85c98f220b2f1ca24653768a5c
     - vercel-labs/agent-skills/skills/react-best-practices#5a37a6329fbad3666c3207392a6a7c0110e92efb
+    - anthropics/skills/skills/frontend-design#41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f
+    - nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max#a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5
+    - pbakaus/impeccable/plugin/skills/impeccable#2fc5e1459efbbf06d92c7306517c286bf12490cf
+    - Leonxlnx/taste-skill/skills/taste-skill#f6b76575f949707b4e3c37cd86cb44b0b98643e8
+    - greensock/gsap-skills/skills/gsap-core#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - greensock/gsap-skills/skills/gsap-timeline#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - greensock/gsap-skills/skills/gsap-scrolltrigger#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - greensock/gsap-skills/skills/gsap-plugins#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - greensock/gsap-skills/skills/gsap-utils#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - greensock/gsap-skills/skills/gsap-react#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - greensock/gsap-skills/skills/gsap-performance#aed9cfd3277740755f6bfc1155c7aa645403b760
+    - sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience#ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b
   mcp: []
 # apm pack に含めるローカルコンテンツ
 includes: []

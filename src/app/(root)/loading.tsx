@@ -1,3 +1,7 @@
 export default function Loading() {
-  return <h2>Loading...</h2>;
+  return (
+    <div className="flex justify-center items-center py-24 w-full text-ink-soft tracking-widest">
+      Loading...
+    </div>
+  );
 }
