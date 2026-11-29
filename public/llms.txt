@@ -1,0 +1,35 @@
+# tomokiota.com
+
+> Tomoki Ota（太田 知樹）による旅と写真のサイト。世界各地を旅して撮影した写真ギャラリーと旅の記録・ブログを日本語と英語で公開しています。
+
+Travel and photography by Tomoki Ota — photo galleries from around the world and travel blog posts, published in Japanese and English.
+
+## Site / サイト情報
+
+- URL: https://tomokiota.com
+- Author: Tomoki Ota（太田 知樹）
+- Languages: Japanese (/ja) — default, English (/en)
+- Sitemap: https://tomokiota.com/sitemap.xml
+- Instagram: https://www.instagram.com/tomokiota/
+- YouTube: https://www.youtube.com/@tomokiota
+
+## Main sections / 主なセクション
+
+- [/ja](https://tomokiota.com/ja): トップページ（最新の記事とギャラリー）— Home (Japanese)
+- [/en](https://tomokiota.com/en): Home (English)
+- [/ja/gallery](https://tomokiota.com/ja/gallery): 写真ギャラリー一覧 — Photo gallery index
+- [/en/gallery](https://tomokiota.com/en/gallery): Photo gallery index (English)
+- [/ja/gallery/world](https://tomokiota.com/ja/gallery/world): 国別ギャラリー — Galleries by country
+- [/en/gallery/world](https://tomokiota.com/en/gallery/world): Galleries by country (English)
+- [/ja/gallery/japan](https://tomokiota.com/ja/gallery/japan): 日本の地域別ギャラリー — Galleries by Japanese region
+- [/ja/travel](https://tomokiota.com/ja/travel): 旅の記録（ブログ）一覧 — Travel blog index
+- [/en/travel](https://tomokiota.com/en/travel): Travel blog index (English)
+- [/ja/tags](https://tomokiota.com/ja/tags): タグ一覧 — All tags
+- [/ja/calendar](https://tomokiota.com/ja/calendar): 旅のカレンダー — Travel calendar
+
+## Content notes / コンテンツについて
+
+- 写真はすべて Tomoki Ota が撮影。All photos are taken by Tomoki Ota.
+- 各ギャラリーには撮影地（国・地域・都市）のメタデータがあります。Galleries include country, region, and city metadata.
+- ブログ記事の一部には有料コンテンツ（/ja/private/, /en/private/）が含まれます。
+- 引用・参照の際は出典として https://tomokiota.com へのリンクを付けてください。

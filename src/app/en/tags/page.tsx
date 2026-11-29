@@ -4,6 +4,9 @@ import { getTags as getBlogTags } from "@/lib/blogFilter";
 import { getTags as getGalleryTags } from "@/lib/galleryFilter";
 
 export const metadata: Metadata = {
+  title: "All Tags - Browse Galleries and Blog Posts by Theme",
+  description:
+    "Tag index for tomokiota.com. Browse photo galleries and blog posts by themes such as festivals, night views, and autumn leaves.",
   alternates: {
     canonical: "https://tomokiota.com/en/tags",
     languages: {
@@ -11,11 +14,20 @@ export const metadata: Metadata = {
       ja: "https://tomokiota.com/ja/tags",
     },
   },
+  openGraph: {
+    title: "All Tags - Browse Galleries and Blog Posts by Theme",
+    description: "Browse photo galleries and blog posts by themes (tags).",
+    url: "https://tomokiota.com/en/tags",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export default async function Page() {
-  const blogTags = await getBlogTags({ locale: "en" });
-  const galleryTags = await getGalleryTags({ locale: "en" });
+  const [blogTags, galleryTags] = await Promise.all([
+    getBlogTags({ locale: "en" }),
+    getGalleryTags({ locale: "en" }),
+  ]);
   return (
     <div id="tag-lists-wrapper">
       <h1 id="tag-lists-title">All Tags</h1>

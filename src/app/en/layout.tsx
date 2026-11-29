@@ -25,8 +25,6 @@ const zenAntique = localFont({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1.0,
-  maximumScale: 1.0,
-  userScalable: false,
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#151515" },
@@ -36,16 +34,37 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tomokiota.com"),
-  title: "tomokiota.com",
-  description: "The Official Website of Tomoki Ota, Traveler and Photographer.",
+  title: {
+    default: "tomokiota.com | Travel & Photography by Tomoki Ota",
+    template: "%s | tomokiota.com",
+  },
+  description:
+    "The official website of Tomoki Ota, traveler and photographer. Photo galleries from Japan and around the world, travel blogs, and a shooting calendar.",
+  keywords: [
+    "photography",
+    "travel",
+    "photo gallery",
+    "landscape photography",
+    "Tomoki Ota",
+    "Japan",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "tomokiota.com",
+    locale: "en_US",
+    alternateLocale: ["ja_JP"],
+    url: "https://tomokiota.com/en",
+  },
   twitter: {
     card: "summary_large_image",
   },
   creator: "Tomoki Ota",
+  publisher: "Tomoki Ota",
   other: {
     "apple-mobile-web-app-title": "tomokiota",
   },
 };
+
 export default function enLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">

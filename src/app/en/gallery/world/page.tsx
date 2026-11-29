@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import WorldCountryPanel from "@/components/features/worldCountryPanel";
 import WorldMap from "@/components/ui/worldMap";
@@ -52,6 +53,27 @@ const japanPrefectures = new Set([
   "Kagoshima",
   "Okinawa",
 ]);
+
+export const metadata: Metadata = {
+  title: "World Gallery - Explore Photos by Country and Region",
+  description:
+    "Photo galleries organized by country and region visited by Tomoki Ota. Select a country on the world map to browse photos taken in that place.",
+  alternates: {
+    canonical: "https://tomokiota.com/en/gallery/world",
+    languages: {
+      en: "https://tomokiota.com/en/gallery/world",
+      ja: "https://tomokiota.com/ja/gallery/world",
+    },
+  },
+  openGraph: {
+    title: "World Gallery - Explore Photos by Country and Region",
+    description:
+      "Select a country on the world map to browse photos taken in that place.",
+    url: "https://tomokiota.com/en/gallery/world",
+    type: "website",
+    locale: "en_US",
+  },
+};
 
 export default async function Page() {
   const galleries = await getFilteredPosts({ locale: "en", dateOrder: "desc" });
