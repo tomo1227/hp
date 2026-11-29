@@ -1,9 +1,13 @@
+/* Route Note design system: paper + ink, 1px borders, lapis accents.
+   Breakpoints preserved: 1100 / 950 / 600. */
+
 .download-contents {
-  @apply bg-zinc-200 flex flex-col;
+  @apply bg-surface flex flex-col;
   gap: 10px;
   padding: 10px;
-  border-top: 1px solid #ddd;
-  border-radius: 0 0 10px 10px;
+  border: 1px solid var(--color-ink-faint);
+  border-top: 1px solid var(--color-ink-faint);
+  border-radius: 0 0 var(--radius-ds) var(--radius-ds);
 }
 
 .download-buttons {
@@ -13,35 +17,36 @@
 .download-contents .download-text {
   font-size: 16px;
   font-weight: bold;
-  @apply text-center text-zinc-700 max-md:text-xs;
+  @apply text-center text-ink max-md:text-xs;
 }
 
 .download-contents button {
-  @apply rounded-sm max-md:rounded-none;
+  @apply max-md:rounded-none;
+  border-radius: var(--radius-ds);
   padding: 8px 16px;
-  /* font-size: 1px; */
-  color: #fff;
-  background-color: #007bff;
+  color: var(--color-paper);
+  background-color: var(--color-lapis);
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color var(--duration-ds-fast) var(--ease-ds-out);
   @apply text-sm max-md:text-xs w-11/12 max-md:w-full;
 }
 
 .download-contents button:hover {
-  background-color: #0056b3;
+  background-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
-.download-contents button:focus {
-  outline: none;
+.download-contents button:focus-visible {
+  outline: 2px solid var(--color-lapis);
+  outline-offset: 2px;
 }
 
 .download-contents .btn-compressed {
-  background-color: #28a745;
+  background-color: var(--color-beryl);
 }
 
 .download-contents .btn-compressed:hover {
-  background-color: #218838;
+  background-color: color-mix(in srgb, var(--color-beryl) 85%, var(--color-night));
 }
 
 .private-cards-container {

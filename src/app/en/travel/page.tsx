@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Fragment } from "react";
+import { Board } from "../../../components/ui/departures/Board";
 import { getFilteredPosts } from "../../../lib/blogFilter";
 import { formattedDate } from "../../../lib/date";
 
@@ -9,19 +8,20 @@ export default async function Page() {
     locale: "en",
     category: "travel",
   });
+  const rows = posts.map((post) => {
+    const fm = post.frontmatter;
+    const place = [fm.city, fm.region, fm.country].filter(Boolean).join(" / ");
+    return {
+      time: formattedDate(fm.date),
+      dest: fm.title,
+      status: place || "—",
+      href: `/en/blogs/${post.slug}`,
+      ariaLabel: `Read the travel log: ${fm.title} (${formattedDate(fm.date)})`,
+    };
+  });
   return (
-    <article
-      className="markdown flex flex-col justify-center items-center"
-      style={{ position: "relative" }}
-    >
-      {posts.map((post) => (
-        <Fragment key={post.slug}>
-          <h1>{post.frontmatter.title}</h1>
-          <Link href={`/en/blogs/${post.slug}`}>
-            {formattedDate(post.frontmatter.date)}
-          </Link>
-        </Fragment>
-      ))}
-    </article>
+    <section className="travel-board" aria-label="Travel log">
+      <Board rows={rows} heading="TRAVEL LOG" />
+    </section>
   );
 }

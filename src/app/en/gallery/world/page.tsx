@@ -113,7 +113,6 @@ export default async function Page() {
   return (
     <div className="world-gallery-page">
       <section className="world-hero">
-        <div className="world-hero-glow" aria-hidden="true" />
         <div className="world-hero-content">
           <h1 className="world-title">{labels.title}</h1>
           <div className="world-stats">

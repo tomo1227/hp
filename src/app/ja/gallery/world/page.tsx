@@ -2,11 +2,7 @@ import Link from "next/link";
 import WorldCountryPanel from "@/components/features/worldCountryPanel";
 import WorldMap from "@/components/ui/worldMap";
 import { getFilteredPosts } from "@/lib/galleryFilter";
-import {
-  jaTranslate,
-  jaTranslateCountry,
-  jaTranslateRegion,
-} from "@/lib/translator";
+import { jaTranslateCountry, jaTranslateRegion } from "@/lib/translator";
 
 const japanPrefectures = new Set([
   "Hokkaido",
@@ -116,7 +112,6 @@ export default async function Page() {
   return (
     <div className="world-gallery-page">
       <section className="world-hero">
-        <div className="world-hero-glow" aria-hidden="true" />
         <div className="world-hero-content">
           <h1 className="world-title">{labels.title}</h1>
           <div className="world-stats">

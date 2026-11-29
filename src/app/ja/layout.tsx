@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Zen_Kaku_Gothic_New } from "next/font/google";
 import localFont from "next/font/local";
 import NextTopLoader from "nextjs-toploader";
+import { AmplifyProvider } from "@/components/features/amplifyProvider";
+import { DeparturesProviders } from "@/components/ui/departures/DeparturesProviders";
 import Header from "@/components/ui/header";
 import "../globals.css";
-import { AmplifyProvider } from "@/components/features/amplifyProvider";
 import Footer from "@/components/ui/footer";
 
 const geistSans = localFont({
@@ -21,16 +23,20 @@ const zenAntique = localFont({
   variable: "--font-zen-antique",
   weight: "400",
 });
+const zenKakuGothicNew = Zen_Kaku_Gothic_New({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  variable: "--font-zen-gothic",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1.0,
-  maximumScale: 1.0,
-  userScalable: false,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#151515" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101820" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ee" },
   ],
 };
 
@@ -49,11 +55,13 @@ export const metadata: Metadata = {
 
 export default function jaLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${zenAntique.variable} antialiased`}
-      >
+    <html
+      lang="ja"
+      className={`${geistSans.variable} ${geistMono.variable} ${zenAntique.variable} ${zenKakuGothicNew.variable} antialiased`}
+    >
+      <body>
         <AmplifyProvider locale="ja">
+          <DeparturesProviders />
           <NextTopLoader />
           <div id="body-container">
             <Header />

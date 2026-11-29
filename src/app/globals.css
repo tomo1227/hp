@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* ルートノート デザインシステム（トークン → プリミティブの順） */
+@import "./styles/route-note.css";
+@import "./styles/primitives.css";
+@import "./styles/departures.css";
+
 @import "./styles/menu.css";
 @import "./styles/blogs.css";
 @import "./styles/calendar.css";
@@ -16,29 +21,26 @@
 @config '../../tailwind.config.ts';
 
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
-    --inactive-country-color: #4c6363;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #151515;
-        --foreground: #ededed;
-        --inactive-country-color: #bbd3f8;
-    }
+    --background: var(--color-paper);
+    --foreground: var(--color-ink);
 }
 
 body {
     color: var(--foreground);
     background: var(--background);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans);
 }
 
 @layer utilities {
     .text-balance {
         text-wrap: balance;
     }
+}
+
+/* フォーカスリング — ルートノート: 瑠璃2px・オフセット2px（ds-* 以外の全要素に適用） */
+:focus-visible {
+    outline: 2px solid var(--color-lapis);
+    outline-offset: 2px;
 }
 
 
@@ -66,7 +68,8 @@ main {
 .site-footer {
     width: 100%;
     margin-top: auto;
-    border-top: 1px solid rgba(23, 23, 23, 0.1);
+    /* きっぷの余韻 — 縁はミシン目の点線で結ぶ */
+    border-top: 1px dashed color-mix(in srgb, var(--color-ink) 26%, transparent);
     padding: 20px 16px 28px;
     display: flex;
     flex-direction: column;
@@ -76,12 +79,6 @@ main {
     letter-spacing: 0.04em;
 }
 
-@media (prefers-color-scheme: dark) {
-    .site-footer {
-        border-top: 1px solid rgba(237, 237, 237, 0.2);
-    }
-}
-
 .site-footer-links {
     display: flex;
     flex-wrap: wrap;
@@ -89,10 +86,24 @@ main {
     justify-content: center;
 }
 
+.site-footer-links p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-soft);
+}
+
 .site-footer-links a {
-    transition: color 0.2s ease, opacity 0.2s ease;
+    transition: color var(--duration-ds-fast) var(--ease-ds-out);
 }
 
 .site-footer-links a:hover {
-    color: #ff653f;
+    color: var(--color-lapis);
+}
+
+.site-footer-links a:focus-visible {
+    outline: 2px solid var(--color-lapis);
+    outline-offset: 2px;
 }

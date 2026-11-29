@@ -1,37 +1,11 @@
-.blog-index,
-#blog-wrapper {
-  --blog-ink: #1b1b1b;
-  --blog-ink-soft: #3d3d3d;
-  --blog-accent: #f5f5f5;
-  --blog-accent-soft: #3994fd72;
-  --blog-paper: #fefefee8;
-  --blog-sand: #eef3ff;
-  --blog-stroke: rgba(15, 23, 42, 0.12);
-  --blog-shadow: 0 18px 45px rgba(175, 112, 30, 0.16);
-}
-
-@media (prefers-color-scheme: dark) {
-  .blog-index,
-  #blog-wrapper {
-    --blog-ink: #f5f5f5;
-    --blog-ink-soft: #d3d3d3;
-    --blog-accent: #93c5fd;
-    --blog-accent-soft: rgba(147, 197, 253, 0.22);
-    --blog-paper: #0f172a;
-    --blog-sand: #111c35;
-    --blog-stroke: rgba(226, 232, 240, 0.2);
-    --blog-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-  }
-}
-
 .blog-index {
   @apply flex flex-col gap-6 pb-10;
 }
 
 .blog-index-title {
   @apply text-3xl leading-tight font-semibold m-0 px-6 text-center max-lg:pt-6;
-  color: var(--blog-ink);
-  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 640px) {
@@ -64,17 +38,17 @@
 
 .blog-hero-kicker {
   @apply uppercase tracking-[0.4em] text-xs font-semibold;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .blog-hero-title {
   @apply text-2xl leading-tight font-semibold m-0;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .blog-hero-subtitle {
   @apply text-base max-w-2xl leading-relaxed;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .blog-list {
@@ -86,29 +60,33 @@
 }
 
 .blog-filter-button {
-  @apply px-4 py-2 rounded-full text-sm font-semibold transition;
-  color: var(--blog-ink-soft);
-  border: 1px solid var(--blog-stroke);
-  background: rgba(255, 255, 255, 0.8);
+  @apply px-4 py-2 text-sm font-semibold transition;
+  color: var(--color-ink-soft);
+  border: 1px solid var(--color-ink-faint);
+  background: var(--color-surface);
+  border-radius: var(--radius-ds);
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  .blog-filter-button {
-    background: rgba(27, 26, 25, 0.85);
-  }
+.blog-filter-button:hover {
+  color: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .blog-filter-button.is-active {
-  color: var(--blog-ink);
-  background: var(--blog-paper);
-  border-color: var(--blog-accent-soft);
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+  @apply font-bold;
+  color: var(--color-paper);
+  background: var(--color-lapis);
+  border-color: var(--color-lapis);
 }
 
 .blog-filter-count {
-  @apply ml-2 text-xs px-2 py-0.5 rounded-full;
-  background: var(--blog-accent-soft);
-  color: var(--blog-accent);
+  @apply ml-2 text-xs px-2 py-0.5;
+  border-radius: var(--radius-ds);
+  background: var(--color-shallow);
+  color: var(--color-ink-soft);
 }
 
 .blog-list-grid {
@@ -126,29 +104,68 @@
 }
 
 .blog-card {
-  @apply flex flex-col gap-4 rounded-2xl p-6;
-  background: var(--blog-paper);
-  border: 1px solid var(--blog-stroke);
-  box-shadow: 0 12px 30px rgba(34, 24, 14, 0.12);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  @apply flex flex-col gap-4 p-6;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-ds-fast) var(--ease-ds-out),
+    transform var(--duration-ds-base) var(--ease-ds-out),
+    box-shadow var(--duration-ds-base) var(--ease-ds-out);
 }
 
-@media (max-width: 640px) {
-  .blog-card {
-    padding: 16px;
-    gap: 12px;
-    border-radius: 16px;
-  }
+/* きっぷの半券 — 右上のミシン目スタブ */
+.blog-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background:
+    radial-gradient(
+      circle at 0 0,
+      transparent 5px,
+      color-mix(in srgb, var(--color-shallow) 65%, transparent) 5px
+    );
+  border-left: 1px dashed color-mix(in srgb, var(--color-ink) 24%, transparent);
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-bottom-left-radius: var(--radius-ds);
+  pointer-events: none;
+  transition: background var(--duration-ds-base) var(--ease-ds-out);
 }
 
 .blog-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 35px rgba(34, 24, 14, 0.2);
+  border-color: var(--color-lapis);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--color-night) 30%, transparent),
+    0 14px 30px color-mix(in srgb, var(--color-night) 32%, transparent);
+}
+
+.blog-card:hover::before {
+  background:
+    radial-gradient(
+      circle at 0 0,
+      transparent 5px,
+      color-mix(in srgb, var(--color-shallow) 92%, transparent) 5px
+    );
 }
 
 .blog-card-meta {
   @apply flex items-center justify-between text-xs uppercase tracking-[0.2em];
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
+}
+
+/* きっぷ風の日付 — mono tabular + 打ち抜き風ミシン目 */
+.blog-card-meta time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--color-ink-soft);
 }
 
 @media (max-width: 640px) {
@@ -165,10 +182,18 @@
 
 .blog-card-title {
   @apply text-xl leading-snug font-semibold;
-  color: var(--blog-ink);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 @media (max-width: 640px) {
+  .blog-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
   .blog-card-title {
     font-size: 1.05rem;
     line-height: 1.5rem;
@@ -186,108 +211,74 @@
 }
 
 .blog-card-tag-link {
-  @apply text-xs px-3 py-1 rounded-full no-underline transition;
-  color: var(--blog-ink);
-  background: var(--blog-accent-soft);
+  @apply text-xs px-3 py-1 no-underline transition;
+  color: var(--color-ink);
+  background: var(--color-shallow);
+  border-radius: var(--radius-ds);
+  transition-property: color, border-color, background-color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .blog-card-tag-link:hover {
-  background: rgba(59, 130, 246, 0.22);
-  color: #1d4ed8;
-  transform: translateY(-2px);
-  box-shadow: 1 1px 1px rgba(37, 99, 235, 0.18);
+  color: var(--color-lapis);
+  background: var(--color-shallow);
 }
 
 .subscribe-shell {
   @apply w-full flex items-center justify-center px-6 py-16;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at top, #fff6e6 0%, #eef3ff 48%, #f7fbff 100%);
-}
-
-@media (prefers-color-scheme: dark) {
-  .subscribe-shell {
-    background: radial-gradient(circle at top, #0b1222 0%, #0f1a32 55%, #111827 100%);
-  }
-}
-
-.subscribe-shell::before,
-.subscribe-shell::after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 999px;
-  opacity: 0.55;
-  filter: blur(40px);
-}
-
-.subscribe-shell::before {
-  top: -120px;
-  right: 12%;
-  background: linear-gradient(135deg, #ffb347, #ffcc33);
-}
-
-.subscribe-shell::after {
-  bottom: -140px;
-  left: 8%;
-  background: linear-gradient(135deg, #6fb1ff, #9ad4ff);
+  background: var(--color-surface);
 }
 
 .subscribe-card {
-  @apply w-full max-w-3xl rounded-4xl p-10 border;
-  position: relative;
-  z-index: 1;
-  background: var(--blog-paper);
-  border-color: var(--blog-stroke);
-  box-shadow: var(--blog-shadow);
+  @apply w-full max-w-3xl p-10 border;
+  border-radius: var(--radius-ds);
+  background: var(--color-paper);
+  border-color: var(--color-ink);
   text-align: center;
   animation: subscribe-fade 0.6s ease both;
 }
 
 .subscribe-kicker {
   @apply uppercase tracking-[0.45em] text-xs font-semibold;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-title {
   font-size: clamp(2rem, 3vw, 2.75rem);
   font-weight: 700;
   margin: 0.4rem 0 0.6rem;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-copy {
   @apply text-base leading-relaxed;
-  font-family: "Space Grotesk", "Avenir Next", "Helvetica Neue", sans-serif;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   margin: 0 auto 1.5rem;
   max-width: 32rem;
 }
 
 .subscribe-price {
   @apply flex items-end justify-center gap-2;
-  font-family: "Space Grotesk", "Avenir Next", "Helvetica Neue", sans-serif;
   margin: 1.25rem 0 1.5rem;
 }
 
 .subscribe-price-value {
   font-size: clamp(2.4rem, 4vw, 3.4rem);
   font-weight: 700;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-price-unit {
   font-size: 0.95rem;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   margin-bottom: 0.35rem;
 }
 
 .subscribe-features {
   @apply grid gap-3 text-left;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  font-family: "Space Grotesk", "Avenir Next", "Helvetica Neue", sans-serif;
-  color: var(--blog-ink);
+  color: var(--color-ink);
   margin: 0 auto 1.8rem;
   max-width: 40rem;
   list-style: none;
@@ -300,7 +291,7 @@
 
 .subscribe-features li::before {
   content: "✔";
-  color: #ff8c42;
+  color: var(--color-lapis);
   font-weight: 700;
 }
 
@@ -309,34 +300,35 @@
 }
 
 .subscribe-actions button {
-  @apply px-6 py-3 rounded-full font-semibold transition text-black dark:text-white;
-  background: var(--blog-ink);
+  @apply px-6 py-3 font-semibold transition;
+  background: var(--color-lapis);
+  color: var(--color-paper);
   min-width: 220px;
   max-width: 220px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .subscribe-actions button:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .subscribe-actions button:active:not(:disabled) {
-  transform: translateY(0);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  background: color-mix(in srgb, var(--color-lapis) 75%, var(--color-night));
 }
 
 .subscribe-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .subscribe-note {
   @apply text-xs mt-4;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-error {
@@ -345,16 +337,16 @@
 
 .subscribe-link {
   @apply inline-flex mt-6 underline;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-alt {
   @apply mt-6 text-sm;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-alt a {
-  color: var(--blog-ink);
+  color: var(--color-ink);
   text-decoration: underline;
 }
 
@@ -364,14 +356,14 @@
 
 .subscribe-loading {
   @apply flex items-center gap-3 text-sm;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(148, 163, 184, 0.4);
-  border-top-color: var(--blog-ink);
+  border: 2px solid var(--color-ink-faint);
+  border-top-color: var(--color-ink);
   border-radius: 999px;
   animation: subscribe-spin 0.9s linear infinite;
 }
@@ -392,13 +384,12 @@
 
 .subscribe-embedded-title {
   @apply text-xs uppercase tracking-[0.3em] font-semibold;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-embedded-price {
   @apply flex items-end gap-2 mt-2;
-  font-family: "Space Grotesk", "Avenir Next", "Helvetica Neue", sans-serif;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-embedded-price span:first-child {
@@ -408,7 +399,7 @@
 
 .subscribe-embedded-price span:last-child {
   font-size: 0.95rem;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   margin-bottom: 0.25rem;
 }
 
@@ -416,33 +407,32 @@
   @apply mt-4 grid gap-2;
   list-style: none;
   padding: 0;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-embedded-features li::before {
   content: "✔";
   margin-right: 0.5rem;
-  color: #ff8c42;
+  color: var(--color-lapis);
   font-weight: 700;
 }
 
 .subscribe-default-option {
   @apply flex items-center gap-2 text-sm;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-default-option input {
-  accent-color: #ff8c42;
+  accent-color: var(--color-lapis);
 }
 
 .subscribe-default-choice {
   @apply flex flex-col gap-2 text-sm mb-4;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   padding: 1rem;
-  border-radius: 18px;
-  border: 1px solid var(--blog-stroke);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 251, 255, 0.85));
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-ds);
+  border: 1px solid var(--color-ink-faint);
+  background: var(--color-surface);
 }
 
 .subscribe-default-choice span {
@@ -454,64 +444,61 @@
 }
 
 .subscribe-default-choice input {
-  accent-color: #ff8c42;
+  accent-color: var(--color-lapis);
 }
 
 .subscribe-choice-title {
   @apply text-xs uppercase tracking-[0.3em];
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   margin: 0 0 0.2rem;
 }
 
 .subscribe-choice {
-  @apply w-full rounded-2xl px-4 py-3 transition;
-  background: rgba(255, 255, 255, 0.7);
+  @apply w-full px-4 py-3 transition;
+  background: var(--color-surface);
   border: 1px solid transparent;
+  border-radius: var(--radius-ds);
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .subscribe-choice:hover {
-  border-color: var(--blog-stroke);
-  transform: translateY(-1px);
+  border-color: var(--color-ink-faint);
 }
 
 .subscribe-choice-label {
   @apply flex items-center justify-between gap-3 w-full;
-  color: var(--blog-ink);
+  color: var(--color-ink);
   font-weight: 600;
 }
 
 .subscribe-choice-badge {
-  @apply text-[0.65rem] uppercase tracking-[0.2em] px-3 py-1 rounded-full;
-  background: var(--blog-ink);
-  color: #ffffff;
+  @apply text-[0.65rem] uppercase tracking-[0.2em] px-3 py-1;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-ds);
 }
 
 .subscribe-choice-badge.is-outline {
   background: transparent;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-faint);
 }
 
 .subscribe-choice input:checked + .subscribe-choice-label {
-  color: var(--blog-ink);
-}
-
-.subscribe-choice input:checked + .subscribe-choice-label .subscribe-choice-badge {
-  filter: brightness(1.1);
+  color: var(--color-lapis);
 }
 
 @media (prefers-color-scheme: dark) {
-  .subscribe-default-choice {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(17, 24, 39, 0.85));
-  }
   .subscribe-choice {
-    background: rgba(15, 23, 42, 0.55);
+    background: var(--color-night-soft);
   }
 }
 
 .subscribe-divider {
   @apply my-5 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.35em];
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-divider::before,
@@ -519,7 +506,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--blog-stroke);
+  background: var(--color-ink-faint);
 }
 
 .member-auth {
@@ -528,59 +515,55 @@
 
 .portal-title {
   @apply text-sm font-semibold;
-  color: var(--blog-ink);
+  color: var(--color-ink);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .portal-label {
   @apply text-sm;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-input {
-  @apply w-full max-w-sm px-4 py-3 rounded-full border;
-  background: rgba(255, 255, 255, 0.85);
-  border-color: var(--blog-stroke);
-  color: var(--blog-ink);
-}
-
-@media (prefers-color-scheme: dark) {
-  .portal-input {
-    background: rgba(15, 23, 42, 0.6);
-  }
+  @apply w-full max-w-sm px-4 py-3 border;
+  background: var(--color-paper);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  border-radius: var(--radius-ds);
 }
 
 .member-auth-actions button {
-  @apply px-6 py-3 rounded-full font-semibold transition text-black dark:text-white;
-  background: var(--blog-ink);
+  @apply px-6 py-3 font-semibold transition;
+  background: var(--color-lapis);
+  color: var(--color-paper);
   min-width: 220px;
   width: auto;
   text-align: center;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .member-auth-actions button:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .member-auth-actions button:active:not(:disabled) {
-  transform: translateY(0);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  background: color-mix(in srgb, var(--color-lapis) 75%, var(--color-night));
 }
 
 .member-auth-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .portal-hint {
   @apply text-xs;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-card .member-login-actions {
@@ -589,7 +572,7 @@
 
 .member-auth-link {
   @apply text-xs underline;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .member-auth-actions {
@@ -598,21 +581,21 @@
 
 .member-login-loading {
   @apply text-sm text-center;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   min-height: 2rem;
 }
 
 .portal-loading {
   @apply flex items-center justify-center gap-3 text-sm;
   min-height: 220px;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(148, 163, 184, 0.4);
-  border-top-color: var(--blog-ink);
+  border: 2px solid var(--color-ink-faint);
+  border-top-color: var(--color-ink);
   border-radius: 999px;
   animation: portal-spin 0.9s linear infinite;
 }
@@ -629,26 +612,20 @@
 .member-login-signed {
   @apply w-full flex flex-col items-center gap-3;
   padding: 1.5rem;
-  border-radius: 24px;
-  border: 1px solid var(--blog-stroke);
-  background: rgba(255, 255, 255, 0.6);
-}
-
-@media (prefers-color-scheme: dark) {
-  .member-login-signed {
-    background: rgba(15, 23, 42, 0.6);
-  }
+  border-radius: var(--radius-ds);
+  border: 1px solid var(--color-ink-faint);
+  background: var(--color-surface);
 }
 
 .member-login-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .member-login-sub {
   @apply text-sm;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .member-login-actions {
@@ -656,28 +633,36 @@
 }
 
 .member-login-primary,
-.member-login-secondary {
-  @apply px-6 py-3 rounded-full font-semibold transition text-center;
-  min-width: 220px;
-  text-decoration: none;
-}
-
-.member-login-primary,
 .member-login-secondary,
 .member-login-logout {
-  @apply px-6 py-3 rounded-full font-semibold transition text-center text-black dark:text-white;
-  background: var(--blog-ink);
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  @apply px-6 py-3 font-semibold transition text-center;
+  background: var(--color-lapis);
+  color: var(--color-paper);
+  border: 1px solid var(--color-lapis);
   min-width: 220px;
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
-.member-login-primary:hover,
-.member-login-secondary:hover,
+.member-login-secondary,
+.member-login-logout {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+
+.member-login-secondary:hover:not(:disabled),
 .member-login-logout:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+  background: var(--color-shallow);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.member-login-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .portal-shell {
@@ -685,10 +670,10 @@
 }
 
 .portal-card {
-  @apply w-full max-w-4xl rounded-4xl p-10 border;
-  background: var(--blog-paper);
-  border-color: var(--blog-stroke);
-  box-shadow: var(--blog-shadow);
+  @apply w-full max-w-4xl p-10 border;
+  border-radius: var(--radius-ds);
+  background: var(--color-surface);
+  border-color: var(--color-ink);
 }
 
 @media (max-width: 640px) {
@@ -715,14 +700,14 @@
 
 .portal-kicker {
   @apply uppercase text-xs tracking-[0.3em];
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-title-text {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 700;
   margin: 0.25rem 0 0;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .portal-section-header {
@@ -734,20 +719,23 @@
 }
 
 .portal-edit {
-  @apply px-4 py-2 rounded-full text-xs font-semibold transition;
+  @apply px-4 py-2 text-xs font-semibold transition;
   background: transparent;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .portal-edit:hover {
-  background: rgba(15, 23, 42, 0.06);
-  transform: translateY(-1px);
+  background: var(--color-shallow);
 }
 
 .portal-readonly {
   @apply grid gap-2 text-sm;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-row {
@@ -757,13 +745,13 @@
 
 .portal-row span:first-child {
   @apply text-xs uppercase tracking-[0.12em];
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-field {
   @apply flex flex-col gap-2;
   text-align: left;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -776,7 +764,7 @@
 
 .portal-section h2 {
   @apply text-lg font-semibold mb-4;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .portal-summary {
@@ -785,9 +773,10 @@
 }
 
 .portal-summary-card {
-  @apply rounded-2xl border p-4;
-  border-color: var(--blog-stroke);
-  background: rgba(255, 255, 255, 0.7);
+  @apply border p-4;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  background: var(--color-surface);
 }
 
 .portal-summary-card .portal-label + .portal-value {
@@ -812,7 +801,7 @@
 .portal-plan-row + .portal-plan-row {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px dashed var(--blog-stroke);
+  border-top: 1px dashed var(--color-ink-faint);
 }
 
 .portal-plan-col {
@@ -854,26 +843,26 @@
 
 @media (prefers-color-scheme: dark) {
   .portal-summary-card {
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--color-night-soft);
   }
 }
 
 .portal-label {
   @apply text-xs uppercase tracking-[0.2em];
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-value {
   @apply text-base font-semibold;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .portal-value.status-good {
-  color: #16a34a;
+  color: var(--color-lapis);
 }
 
 .portal-value.status-bad {
-  color: #dc2626;
+  color: var(--color-beryl);
 }
 
 .portal-actions {
@@ -881,24 +870,31 @@
 }
 
 .portal-actions button {
-  @apply px-5 py-2 rounded-full font-semibold transition;
-  background: var(--blog-ink);
-  color: #ffffff;
+  @apply px-5 py-2 font-semibold transition;
+  background: var(--color-lapis);
+  color: var(--color-paper);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .portal-actions button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .portal-actions button:last-child {
   background: transparent;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
 }
 
 .portal-actions button:last-child:hover {
-  background: rgba(15, 23, 42, 0.06);
+  background: var(--color-shallow);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .portal-grid {
@@ -912,14 +908,15 @@
 }
 
 .portal-input {
-  @apply px-4 py-3 rounded-2xl border;
-  background: #ffffff;
-  border-color: var(--blog-stroke);
-  @apply text-black;
+  @apply px-4 py-3 border;
+  background: var(--color-paper);
+  border-color: var(--color-ink);
+  border-radius: var(--radius-ds);
+  @apply text-ink;
 }
 
-.portal-input:focus {
-  outline: 2px solid rgba(59, 130, 246, 0.35);
+.portal-input:focus-visible {
+  outline: 2px solid var(--color-lapis);
   outline-offset: 2px;
 }
 
@@ -928,47 +925,41 @@
 }
 
 .portal-card-form button {
-  @apply px-6 py-3 rounded-full font-semibold transition;
-  background: var(--blog-ink);
-  color: #ffffff;
+  @apply px-6 py-3 font-semibold transition;
+  background: var(--color-lapis);
+  color: var(--color-paper);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
   width: fit-content;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .portal-card-form button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .subscribe-embedded .portal-card-form button {
   align-self: center;
-  background: linear-gradient(135deg, #ff8c42, #ff6b4a);
-  color: #1b1b1b;
-  box-shadow: 0 12px 24px rgba(255, 120, 60, 0.28);
-  border: 1px solid rgba(255, 140, 66, 0.35);
-}
-
-.subscribe-embedded .portal-card-form button:hover {
-  filter: brightness(1.05);
-  transform: translateY(-2px);
-  box-shadow: 0 16px 30px rgba(255, 120, 60, 0.32);
-}
-
-@media (prefers-color-scheme: dark) {
-  .subscribe-embedded .portal-card-form button {
-    color: #111827;
-  }
 }
 
 .portal-save {
-  @apply px-6 py-3 rounded-full font-semibold transition;
-  background: var(--blog-ink);
-  color: #ffffff;
+  @apply px-6 py-3 font-semibold transition;
+  background: var(--color-lapis);
+  color: var(--color-paper);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
   width: fit-content;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .portal-save:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .portal-actions-row {
@@ -976,9 +967,10 @@
 }
 
 .portal-card-summary {
-  @apply flex items-center justify-between gap-3 rounded-2xl border px-4 py-3;
-  border-color: var(--blog-stroke);
-  color: var(--blog-ink);
+  @apply flex items-center justify-between gap-3 border px-4 py-3;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
 }
 
 .portal-card-details {
@@ -1030,7 +1022,7 @@
 
 .portal-card-exp {
   @apply text-xs;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .portal-invoices {
@@ -1038,29 +1030,34 @@
 }
 
 .portal-invoice {
-  @apply flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border;
-  border-color: var(--blog-stroke);
+  @apply flex flex-wrap items-center justify-between gap-4 p-4 border;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
 }
 
 .portal-default-btn {
-  @apply px-4 py-2 rounded-full text-xs font-semibold transition;
+  @apply px-4 py-2 text-xs font-semibold transition;
   background: transparent;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .portal-default-btn:hover {
-  background: rgba(15, 23, 42, 0.06);
-  transform: translateY(-1px);
+  background: var(--color-shallow);
 }
 
 .portal-default-btn.is-danger {
-  color: #dc2626;
-  border-color: rgba(220, 38, 38, 0.5);
+  color: var(--color-beryl);
+  border-color: var(--color-beryl);
 }
 
 .portal-default-btn.is-danger:hover {
-  background: rgba(220, 38, 38, 0.08);
+  background: color-mix(in srgb, var(--color-beryl) 8%, transparent);
+  border-color: var(--color-beryl);
 }
 
 .portal-default-btn:disabled {
@@ -1070,20 +1067,20 @@
 
 .portal-link {
   @apply text-sm underline;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-gate {
   @apply w-full flex flex-col items-center gap-3;
   padding: 1.25rem;
-  border-radius: 20px;
-  border: 1px dashed var(--blog-stroke);
-  color: var(--blog-ink-soft);
+  border-radius: var(--radius-ds);
+  border: 1px dashed var(--color-ink-faint);
+  color: var(--color-ink-soft);
 }
 
 .subscribe-gate-title {
   font-weight: 700;
-  color: var(--blog-ink);
+  color: var(--color-ink);
 }
 
 .subscribe-gate-copy {
@@ -1091,24 +1088,27 @@
 }
 
 .subscribe-gate-link {
-  @apply px-6 py-3 rounded-full font-semibold transition text-black dark:text-white;
-  background: var(--blog-ink);
+  @apply px-6 py-3 font-semibold transition text-center;
+  background: var(--color-lapis);
+  color: var(--color-paper);
   min-width: 220px;
   text-align: center;
   text-decoration: none;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
-.subscribe-gate-link:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+.subscribe-gate-link:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .subscribe-gate-loading {
   @apply text-sm text-center;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .auth-block {
@@ -1117,7 +1117,7 @@
 
 .auth-title {
   @apply text-sm font-semibold;
-  color: var(--blog-ink);
+  color: var(--color-ink);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1129,44 +1129,44 @@
 }
 
 .auth-grid button {
-  @apply px-6 py-3 rounded-full font-semibold transition text-center;
-  background: var(--blog-ink);
-  color: #ffffff;
+  @apply px-6 py-3 font-semibold transition text-center;
+  background: var(--color-lapis);
+  color: var(--color-paper);
   min-width: 220px;
   width: auto;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--color-lapis);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .auth-grid button:hover:not(:disabled) {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 .auth-grid button:nth-child(2n) {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
 }
 
 .auth-signed-in {
   @apply flex flex-col gap-2 items-center;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .auth-signed-in button {
-  @apply px-4 py-2 rounded-full font-semibold transition;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+  @apply px-4 py-2 font-semibold transition;
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-ds);
 }
 
 .auth-signed-in button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.95);
-  transform: translateY(-1px);
+  background: var(--color-shallow);
 }
 
 .subscribe-actions button:focus-visible,
@@ -1177,26 +1177,30 @@
 .member-login-primary:focus-visible,
 .member-login-secondary:focus-visible,
 .member-login-logout:focus-visible {
-  outline: 2px solid rgba(59, 130, 246, 0.45);
+  outline: 2px solid var(--color-lapis);
   outline-offset: 2px;
 }
 
 .member-status {
-  @apply w-full flex items-center justify-between gap-3 px-4 py-3 rounded-full border text-sm;
-  border-color: var(--blog-stroke);
-  color: var(--blog-ink-soft);
+  @apply w-full flex items-center justify-between gap-3 px-4 py-3 border text-sm;
+  border-radius: var(--radius-ds);
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink-soft);
 }
 
 .member-status button {
-  @apply px-3 py-1 rounded-full font-semibold transition;
+  @apply px-3 py-1 font-semibold transition;
   background: transparent;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .member-status button:hover {
-  background: rgba(15, 23, 42, 0.06);
-  transform: translateY(-1px);
+  background: var(--color-shallow);
 }
 
 @media (max-width: 640px) {
@@ -1223,72 +1227,35 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .blog-card-tag-link:hover {
-    background: rgba(86, 221, 255, 0.772);
-    color: #f0f0f0;
-    transform: translateY(-2px);
-    box-shadow: 1 1px 1px rgba(75, 207, 255, 0.18);
-  }
-
-  .subscribe-actions button,
-  .subscribe-gate-link,
-  .member-auth-actions button,
-  .auth-grid button,
-  .auth-grid button:nth-child(2n),
-  .auth-signed-in button,
-  .member-login-primary,
-  .member-login-secondary,
-  .member-login-logout {
-    background: rgba(148, 163, 184, 0.18);
-    color: #f8fafc;
-    border-color: rgba(148, 163, 184, 0.38);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.36);
-  }
-
-  .subscribe-actions button:hover:not(:disabled),
-  .subscribe-gate-link:hover,
-  .member-auth-actions button:hover:not(:disabled),
-  .auth-grid button:hover:not(:disabled),
-  .member-login-primary:hover,
-  .member-login-secondary:hover,
-  .member-login-logout:hover:not(:disabled) {
-    background: rgba(148, 163, 184, 0.28);
-  }
-}
-
 .blog-empty {
   @apply text-center text-sm mt-4;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 .bookmark-button {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition;
-  color: var(--blog-ink);
-  border: 1px solid var(--blog-stroke);
-  background: rgba(255, 255, 255, 0.85);
-}
-
-@media (prefers-color-scheme: dark) {
-  .bookmark-button {
-    background: rgba(27, 26, 25, 0.85);
-  }
+  @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold transition;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-faint);
+  background: var(--color-surface);
+  border-radius: var(--radius-ds);
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .bookmark-button--icon {
   @apply px-3 text-xs;
 }
 
-.bookmark-button.is-active {
-  color: #1e3a8a;
-  border-color: var(--blog-accent-soft);
-  background: #fdd7391a;
+.bookmark-button:hover {
+  color: var(--color-lapis);
+  border-color: var(--color-lapis);
 }
 
-@media (prefers-color-scheme: dark) {
-  .bookmark-button.is-active {
-    background: var(--blog-accent-soft);
-  }
+.bookmark-button.is-active {
+  color: var(--color-beryl);
+  border-color: var(--color-beryl);
+  background: transparent;
 }
 
 .bookmark-icon {
@@ -1296,7 +1263,7 @@
 }
 
 .bookmark-button.is-active .bookmark-icon {
-  color: #facc15;
+  color: var(--color-beryl);
 }
 
 /* blog記事 */
@@ -1312,7 +1279,8 @@
 
 #blog-title {
   @apply text-center leading-tight text-3xl mb-0 mt-6 pb-2 font-semibold flex flex-wrap justify-center max-md:text-2xl;
-  color: var(--blog-ink);
+  font-family: var(--font-display);
+  color: var(--color-ink);
 }
 
 #blog-tag-lists {
@@ -1324,24 +1292,29 @@
 }
 
 #blog-tag-link {
-  @apply relative inline-block h-7 leading-7 px-3 rounded-full text-xs no-underline transition duration-200;
-  background: #4093ff;
-  color: #fffaf4;
+  @apply relative inline-block h-7 leading-7 px-3 text-xs no-underline transition duration-200;
+  background: var(--color-lapis);
+  color: var(--color-paper);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 #blog-tag-link:hover {
-  filter: brightness(1.5);
-}
-
-@media (prefers-color-scheme: dark) {
-  #blog-tag-link {
-    background: #2d5fa0;
-  }
+  background: color-mix(in srgb, var(--color-lapis) 85%, var(--color-night));
 }
 
 #blog-date-wrapper {
   @apply text-sm max-md:text-xs;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
+}
+
+/* きっぷの日付スタンプ — mono tabular */
+#blog-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
 }
 
 .blog-info-row {
@@ -1386,7 +1359,8 @@
 
 .blog-section-title {
   @apply text-lg font-semibold text-center;
-  color: var(--blog-ink);
+  font-family: var(--font-display);
+  color: var(--color-ink);
 }
 
 #blog-share {
@@ -1398,21 +1372,20 @@
 }
 
 .blog-share-link {
-  @apply px-4 py-2 rounded-full border border-blue-200 dark:border-slate-600 text-sm text-slate-700 dark:text-slate-200 no-underline transition;
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
-  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
-  letter-spacing: 0.02em;
+  @apply px-4 py-2 border text-sm no-underline;
+  background: var(--color-surface);
+  border-color: var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  color: var(--color-ink-soft);
+  letter-spacing: 0.01em;
+  transition-property: color, border-color, background-color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 .blog-share-link:hover {
-  @apply text-blue-700 dark:text-blue-200;
-  transform: translateY(-1px);
-  box-shadow: 0 12px 20px rgba(15, 23, 42, 0.12);
-}
-
-.blog-share-link:active {
-  transform: translateY(0);
-  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.1);
+  color: var(--color-lapis);
+  border-color: var(--color-lapis);
 }
 
 
@@ -1422,4 +1395,34 @@
   gap: 0.6rem;
   min-height: 48px;
   justify-content: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-card,
+  .blog-filter-button,
+  .blog-card,
+  .blog-card-tag-link,
+  .bookmark-button,
+  .portal-actions button,
+  .portal-edit,
+  .portal-default-btn,
+  .member-status button,
+  #blog-tag-link,
+  .blog-share-link,
+  .member-login-primary,
+  .member-login-secondary,
+  .member-login-logout,
+  .auth-grid button,
+  .auth-signed-in button,
+  .subscribe-actions button,
+  .subscribe-gate-link,
+  .member-auth-actions button,
+  .portal-card-form button,
+  .portal-save {
+    transition-duration: 0.01ms;
+  }
+
+  .blog-card:hover {
+    transform: none;
+  }
 }

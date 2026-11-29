@@ -9,7 +9,9 @@
   @apply w-full h-full;
 }
 .fc-daygrid-event {
-  @apply text-[12px] border-x-indigo-500 max-sm:text-[8px]!;
+  @apply text-[12px] max-sm:text-[8px]!;
+  border-left: 3px solid var(--color-lapis);
+  border-right: 3px solid var(--color-lapis);
 }
 
 
@@ -66,5 +68,6 @@
 }
 
 .itinerary-event {
-  @apply bg-cyan-900;
+  background: var(--color-beryl);
+  color: var(--color-paper);
 }

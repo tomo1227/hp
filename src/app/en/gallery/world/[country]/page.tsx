@@ -27,11 +27,12 @@ export default async function Page({
         <h1 id="tag-lists-title">{country}</h1>
       </Link>
       <section className="cards-container">
-        {galleries.map((gallery) => (
+        {galleries.map((gallery, index) => (
           <Link
-            className="card"
+            className="card ds-phototicket"
             key={gallery.slug}
             href={`/en/gallery/${gallery.slug}`}
+            aria-label={gallery.frontmatter.title}
           >
             <Image
               src={`${gallery.frontmatter.galleryImage}`}
@@ -44,6 +45,14 @@ export default async function Page({
               blurDataURL={rgbDataURL(192, 192, 192)}
             />
             <div className="card-title">{gallery.frontmatter.title}</div>
+            <span className="ds-phototicket__stub" aria-hidden="true">
+              <span className="ds-phototicket__no">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="ds-phototicket__destination">
+                {gallery.frontmatter.title}
+              </span>
+            </span>
           </Link>
         ))}
       </section>

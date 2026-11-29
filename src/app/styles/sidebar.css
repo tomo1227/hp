@@ -147,7 +147,7 @@
 }
 
 .toc-item.is-active::before {
-  background: #ff8c42;
+  background: var(--color-lapis);
 }
 
 .toc-link {
@@ -157,7 +157,7 @@
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--blog-ink-soft);
+  color: var(--color-ink-soft);
   text-decoration: none;
   border-radius: 0 !important;
   border: none !important;
@@ -176,7 +176,7 @@
 }
 
 .toc-link:hover {
-  color: var(--blog-ink);
+  color: var(--color-ink);
   text-decoration: underline;
   background: transparent !important;
   border: none !important;
@@ -185,7 +185,7 @@
 }
 
 .toc-item.is-active .toc-link {
-  color: var(--blog-ink);
+  color: var(--color-ink);
   font-weight: 600;
   background: transparent !important;
   border: none !important;
@@ -203,7 +203,7 @@
   aspect-ratio: 16 / 9;
   margin-top: 1.5rem;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-ds);
 }
 
 .sidebar-youtube iframe {
@@ -241,8 +241,13 @@
 .desktop-sidebar ul li a,
 .desktop-sidebar ul li .sidebar-button,
 .desktop-sidebar ul li .sidebar-link {
-  @apply text-lg font-medium text-white block px-4 py-2 rounded-lg transition-all duration-300 ease-in-out relative  bg-slate-400 dark:bg-slate-600 max-md:text-sm;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  @apply text-lg font-medium text-ink block px-4 py-2 max-md:text-sm;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: var(--radius-ds);
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-ds-fast);
+  transition-timing-function: var(--ease-ds-out);
 }
 
 @media (max-width: 768px) {
@@ -257,19 +262,23 @@
 .desktop-sidebar ul li a::after,
 .desktop-sidebar ul li .sidebar-link::after,
 .desktop-sidebar ul li .sidebar-button::after {
-  @apply absolute bottom-0 left-0 w-0 h-1 bg-slate-400 dark:bg-orange-500 transition-all duration-300;
+  @apply absolute bottom-0 left-0 w-0 h-1;
+  background: var(--color-lapis);
+  transition: width var(--duration-ds-base) var(--ease-ds-out);
 }
 
 .desktop-sidebar ul li a:hover,
 .desktop-sidebar ul li .sidebar-link:hover,
 .desktop-sidebar ul li .sidebar-button:hover {
-  @apply bg-orange-400 dark:bg-orange-500 text-white transform scale-105; 
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  @apply text-ink;
+  background: var(--color-shallow);
+  border-color: var(--color-ink);
 }
 
 .desktop-sidebar ul li a.active {
-  background: rgba(15, 23, 42, 0.12);
-  color: var(--blog-ink);
+  background: var(--color-shallow);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .desktop-sidebar ul li .sidebar-button {
@@ -310,7 +319,7 @@
     width: 100%;
     margin-top: 0;
     padding: 0.75rem;
-    border-radius: 18px;
+    border-radius: var(--radius-ds);
     border: none;
     background: transparent;
     box-shadow: none;
@@ -334,9 +343,9 @@
   .desktop-sidebar ul li a,
   .desktop-sidebar ul li .sidebar-link,
   .desktop-sidebar ul li .sidebar-button {
-    background: rgba(15, 23, 42, 0.05);
-    color: #0f172a;
-    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink-faint);
     box-shadow: none;
     white-space: nowrap;
   }
@@ -345,14 +354,14 @@
   .desktop-sidebar ul li a::after,
   .desktop-sidebar ul li .sidebar-link::after,
   .desktop-sidebar ul li .sidebar-button::after {
-    background: linear-gradient(90deg, rgba(59, 130, 246, 0.7), rgba(14, 116, 144, 0.8));
+    background: var(--color-lapis);
   }
 
   .desktop-sidebar ul li a:hover,
   .desktop-sidebar ul li .sidebar-link:hover,
   .desktop-sidebar ul li .sidebar-button:hover {
-    transform: translateY(-1px) scale(1.02);
-    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.12);
+    background: var(--color-shallow);
+    border-color: var(--color-ink);
   }
 }
 
@@ -366,9 +375,9 @@
   .desktop-sidebar ul li a,
   .desktop-sidebar ul li .sidebar-link,
   .desktop-sidebar ul li .sidebar-button {
-    background: rgba(148, 163, 184, 0.18);
-    color: #e2e8f0;
-    border-color: rgba(148, 163, 184, 0.35);
+    background: var(--color-night-soft);
+    color: var(--color-night-paper);
+    border-color: var(--color-night-faint);
   }
 
 }
@@ -380,7 +389,7 @@
 
   .desktop-sidebar {
     padding: 0.6rem;
-    border-radius: 16px;
+    border-radius: var(--radius-ds);
   }
 
   .desktop-sidebar ul li a,

@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.38.1
+apm_version: 0.39.1
 manifest_targets:
 - copilot
 dependencies:
@@ -41,6 +41,153 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
+- repo_url: greensock/gsap-skills
+  name: gsap-core
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-core
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-core
+  - .agents/skills/gsap-core/LICENSE
+  - .agents/skills/gsap-core/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-core/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-core/SKILL.md: sha256:3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3
+  content_hash: sha256:e21b6ea38a87db00a2dfcd07dbe4992f64b4e7d5253f20eff9be33325845fcc7
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- repo_url: greensock/gsap-skills
+  name: gsap-timeline
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-timeline
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-timeline
+  - .agents/skills/gsap-timeline/LICENSE
+  - .agents/skills/gsap-timeline/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-timeline/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-timeline/SKILL.md: sha256:1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02
+  content_hash: sha256:619e1bb92da73c0d3c4612cb008d7edeb5489db44a0d724cd4b6f263e2c73220
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- repo_url: greensock/gsap-skills
+  name: gsap-scrolltrigger
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-scrolltrigger
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-scrolltrigger
+  - .agents/skills/gsap-scrolltrigger/LICENSE
+  - .agents/skills/gsap-scrolltrigger/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-scrolltrigger/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-scrolltrigger/SKILL.md: sha256:9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4
+  content_hash: sha256:6a0b5bc7066f521382b03e23b95019dd469059e486b050a5d489e59acc619f87
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- repo_url: greensock/gsap-skills
+  name: gsap-plugins
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-plugins
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-plugins
+  - .agents/skills/gsap-plugins/LICENSE
+  - .agents/skills/gsap-plugins/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-plugins/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-plugins/SKILL.md: sha256:5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4
+  content_hash: sha256:34794fc80d3b9aa07bb64eff876b24ef58bbf41c314613a93621c75c05486ea3
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- repo_url: greensock/gsap-skills
+  name: gsap-utils
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-utils
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-utils
+  - .agents/skills/gsap-utils/LICENSE
+  - .agents/skills/gsap-utils/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-utils/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-utils/SKILL.md: sha256:1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba
+  content_hash: sha256:d30c566bacbf7220bb65e1974d86bdc24ac4f9648edf0809c220c0328a564223
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- repo_url: greensock/gsap-skills
+  name: gsap-react
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-react
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-react
+  - .agents/skills/gsap-react/LICENSE
+  - .agents/skills/gsap-react/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-react/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-react/SKILL.md: sha256:88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74
+  content_hash: sha256:f999fb66f9b974df639cdf77e813615bb1e2e05e34421f913e020c1cfe8dcb92
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- repo_url: greensock/gsap-skills
+  name: gsap-performance
+  host: github.com
+  resolved_commit: aed9cfd3277740755f6bfc1155c7aa645403b760
+  resolved_ref: aed9cfd3277740755f6bfc1155c7aa645403b760
+  version: unknown
+  virtual_path: skills/gsap-performance
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gsap-performance
+  - .agents/skills/gsap-performance/LICENSE
+  - .agents/skills/gsap-performance/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/gsap-performance/LICENSE: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+    .agents/skills/gsap-performance/SKILL.md: sha256:cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e
+  content_hash: sha256:6c6972e67a7e6db840fe49fd948baca55099e134dd56222dfa236e4af365b32f
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
 - repo_url: leonxlnx/taste-skill
   materialization_repo_url: Leonxlnx/taste-skill
   name: design-taste-frontend
@@ -3670,6 +3817,27 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812
+- repo_url: sickn33/agentic-awesome-skills
+  name: 3d-web-experience
+  host: github.com
+  resolved_commit: ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b
+  resolved_ref: ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b
+  version: unknown
+  virtual_path: plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/3d-web-experience
+  - .agents/skills/3d-web-experience/LICENSE
+  - .agents/skills/3d-web-experience/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/3d-web-experience/LICENSE: sha256:af98370a7edc0f00ec46979d049517833c9a7fa2ba74e3cf8cc42f7db557299d
+    .agents/skills/3d-web-experience/SKILL.md: sha256:8e74355fda466bc5f80ce068c5082558ad118ab6f5e0c7d706613a422767600b
+  content_hash: sha256:979d77a7633bb81b0e0df790a8f286418c3afcdbe1f5968a4b6096d4eaf37d03
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:af98370a7edc0f00ec46979d049517833c9a7fa2ba74e3cf8cc42f7db557299d
 - repo_url: vercel-labs/agent-skills
   name: vercel-react-best-practices
   host: github.com
@@ -3838,6 +4006,33 @@ dependencies:
 deployments:
 - kind: project-relative
   target: copilot
+  value: .agents/skills/3d-web-experience
+  runtime: null
+  scope: project
+  owners:
+  - sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  active_owner: sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/3d-web-experience/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  active_owner: sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  content_hash: sha256:af98370a7edc0f00ec46979d049517833c9a7fa2ba74e3cf8cc42f7db557299d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/3d-web-experience/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  active_owner: sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills-claude/skills/3d-web-experience
+  content_hash: sha256:8e74355fda466bc5f80ce068c5082558ad118ab6f5e0c7d706613a422767600b
+- kind: project-relative
+  target: copilot
   value: .agents/skills/apm-usage
   runtime: null
   scope: project
@@ -3989,6 +4184,195 @@ deployments:
   - github/awesome-copilot/skills/git-commit
   active_owner: github/awesome-copilot/skills/git-commit
   content_hash: sha256:a95bb7e996516a1c73df745b0598ba650d7161eb1da559712e8fabb5dacb7c5c
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-core
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-core
+  active_owner: greensock/gsap-skills/skills/gsap-core
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-core/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-core
+  active_owner: greensock/gsap-skills/skills/gsap-core
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-core/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-core
+  active_owner: greensock/gsap-skills/skills/gsap-core
+  content_hash: sha256:3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-performance
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-performance
+  active_owner: greensock/gsap-skills/skills/gsap-performance
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-performance/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-performance
+  active_owner: greensock/gsap-skills/skills/gsap-performance
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-performance/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-performance
+  active_owner: greensock/gsap-skills/skills/gsap-performance
+  content_hash: sha256:cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-plugins
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-plugins
+  active_owner: greensock/gsap-skills/skills/gsap-plugins
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-plugins/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-plugins
+  active_owner: greensock/gsap-skills/skills/gsap-plugins
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-plugins/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-plugins
+  active_owner: greensock/gsap-skills/skills/gsap-plugins
+  content_hash: sha256:5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-react
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-react
+  active_owner: greensock/gsap-skills/skills/gsap-react
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-react/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-react
+  active_owner: greensock/gsap-skills/skills/gsap-react
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-react/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-react
+  active_owner: greensock/gsap-skills/skills/gsap-react
+  content_hash: sha256:88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-scrolltrigger
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-scrolltrigger
+  active_owner: greensock/gsap-skills/skills/gsap-scrolltrigger
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-scrolltrigger/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-scrolltrigger
+  active_owner: greensock/gsap-skills/skills/gsap-scrolltrigger
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-scrolltrigger/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-scrolltrigger
+  active_owner: greensock/gsap-skills/skills/gsap-scrolltrigger
+  content_hash: sha256:9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-timeline
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-timeline
+  active_owner: greensock/gsap-skills/skills/gsap-timeline
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-timeline/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-timeline
+  active_owner: greensock/gsap-skills/skills/gsap-timeline
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-timeline/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-timeline
+  active_owner: greensock/gsap-skills/skills/gsap-timeline
+  content_hash: sha256:1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-utils
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-utils
+  active_owner: greensock/gsap-skills/skills/gsap-utils
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-utils/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-utils
+  active_owner: greensock/gsap-skills/skills/gsap-utils
+  content_hash: sha256:51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/gsap-utils/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - greensock/gsap-skills/skills/gsap-utils
+  active_owner: greensock/gsap-skills/skills/gsap-utils
+  content_hash: sha256:1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba
 - kind: project-relative
   target: copilot
   value: .agents/skills/impeccable
