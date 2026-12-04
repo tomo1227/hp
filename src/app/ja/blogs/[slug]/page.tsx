@@ -6,6 +6,7 @@ import BlogShareButtons from "@/components/features/blogShareButtons";
 import { Paid } from "@/components/features/mdxComponents/paid";
 import { getFilteredPosts, getPostBySlug } from "@/lib/blogFilter";
 import { formattedDate, getJstYear } from "@/lib/date";
+import { jsonLdStringify } from "@/lib/jsonLd";
 import { jaTranslate } from "@/lib/translator";
 
 const parser = new Parser(jaModel);
@@ -30,15 +31,27 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const slug = (await params).slug;
   const { frontmatter } = await getPostBySlug(slug, "ja");
-  const previousOgpImages = (await parent).openGraph?.images || [];
-  const previousTwitterImages = (await parent).twitter?.images || [];
+  const parentMetadata = await parent;
+  const parentTitle =
+    typeof parentMetadata.title === "string" ? parentMetadata.title : undefined;
+  const parentDescription = parentMetadata.description ?? undefined;
+  const previousOgpImages = parentMetadata.openGraph?.images || [];
+  const previousTwitterImages = parentMetadata.twitter?.images || [];
   const canonicalUrl = `https://tomokiota.com/ja/blogs/${slug}`;
   const alternateEnUrl = `https://tomokiota.com/en/blogs/${slug}`;
 
   return {
-    title: frontmatter.title || (await parent).title,
-    description: frontmatter.description || (await parent).description,
+    title: frontmatter.title || parentTitle,
+    description: frontmatter.description || parentDescription,
     openGraph: {
+      type: "article",
+      url: canonicalUrl,
+      title: frontmatter.title || parentTitle,
+      description: frontmatter.description || parentDescription,
+      publishedTime: frontmatter.date,
+      authors: ["Tomoki Ota"],
+      tags: frontmatter.tags,
+      locale: "ja_JP",
       images: frontmatter.ogpImage
         ? `${frontmatter.ogpImage}`
         : previousOgpImages,
@@ -71,8 +84,36 @@ export default async function Page({
   const canonicalUrl = `https://tomokiota.com/ja/blogs/${slug}`;
   const shareText = frontmatter.title || "tomokiota.com";
   const isFullPaid = frontmatter.paid === "full";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: frontmatter.title,
+    description: frontmatter.description,
+    image: frontmatter.ogpImage ? frontmatter.ogpImage.toString() : undefined,
+    datePublished: frontmatter.date,
+    dateModified: frontmatter.date,
+    inLanguage: "ja",
+    url: canonicalUrl,
+    author: {
+      "@type": "Person",
+      name: "Tomoki Ota",
+      url: "https://tomokiota.com/",
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Tomoki Ota",
+      url: "https://tomokiota.com/",
+    },
+    keywords: frontmatter.tags?.join(", "),
+    mainEntityOfPage: canonicalUrl,
+  };
   return (
     <div id="blog-wrapper">
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD is sanitized (no `<`) and built from trusted content
+        dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }}
+      />
       <div id="blog-info">
         <h1 id="blog-title">
           {splittedTitle.map((word) => (

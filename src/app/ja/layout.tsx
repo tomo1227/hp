@@ -25,8 +25,6 @@ const zenAntique = localFont({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1.0,
-  maximumScale: 1.0,
-  userScalable: false,
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#151515" },
@@ -36,12 +34,33 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tomokiota.com"),
-  title: "tomokiota.com",
-  description: "The Official Website of Tomoki Ota, Traveler and Photographer.",
+  title: {
+    default: "tomokiota.com | 旅と写真 - 旅行者・写真家 太田智暉の公式サイト",
+    template: "%s | tomokiota.com",
+  },
+  description:
+    "旅行者・写真家 太田智暉（Tomoki Ota）の公式サイト。日本全国と世界の旅の写真ギャラリー、撮影記録ブログ、カレンダーを公開しています。",
+  keywords: [
+    "写真",
+    "旅行",
+    "ギャラリー",
+    "風景写真",
+    "太田智暉",
+    "Tomoki Ota",
+    "photography",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "tomokiota.com",
+    locale: "ja_JP",
+    alternateLocale: ["en_US"],
+    url: "https://tomokiota.com/ja",
+  },
   twitter: {
     card: "summary_large_image",
   },
   creator: "Tomoki Ota",
+  publisher: "Tomoki Ota",
   other: {
     "apple-mobile-web-app-title": "tomokiota",
   },

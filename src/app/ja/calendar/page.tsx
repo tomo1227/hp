@@ -33,14 +33,16 @@ function addDays(dateString: string, days: number, timeZone: string): string {
 }
 
 export default async function Page() {
-  const posts = await getFilteredPosts({
-    dateOrder: "desc",
-    locale: "ja",
-  });
-  const itineraries = await getFilteredItineraries({
-    dateOrder: "desc",
-    locale: "ja",
-  });
+  const [posts, itineraries] = await Promise.all([
+    getFilteredPosts({
+      dateOrder: "desc",
+      locale: "ja",
+    }),
+    getFilteredItineraries({
+      dateOrder: "desc",
+      locale: "ja",
+    }),
+  ]);
   const postEvents: CalendarEvent[] = posts.map((post) => ({
     title: post.frontmatter.title,
     start: formattedDateWithHyphenInTimezone(
