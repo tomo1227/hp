@@ -1,11 +1,22 @@
 import type { NextRequest } from "next/server";
 import nodemailer from "nodemailer";
 
+function isValidEmail(email: string): boolean {
+  const at = email.indexOf("@");
+  if (at <= 0 || email.includes("@", at + 1) || /\s/.test(email)) {
+    return false;
+  }
+
+  // The separator must leave at least one domain character on either side.
+  const dot = email.indexOf(".", at + 2);
+  return dot !== -1 && dot < email.length - 1;
+}
+
 export async function POST(req: NextRequest) {
   let request: {
     title?: string;
     name?: string;
-    email?: string;
+    email?: unknown;
     category?: string;
     source?: string;
     message?: string;
@@ -20,7 +31,7 @@ export async function POST(req: NextRequest) {
 
   const title = request.title?.trim() || "";
   const name = request.name?.trim() || "";
-  const email = request.email?.trim() || "";
+  const email = typeof request.email === "string" ? request.email.trim() : "";
   const category = request.category?.trim() || "";
   const source = request.source?.trim() || "";
   const message = request.message?.trim() || "";
@@ -29,7 +40,7 @@ export async function POST(req: NextRequest) {
   const errors: string[] = [];
   if (!title) errors.push("Missing title.");
   if (!name) errors.push("Missing name.");
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isValidEmail(email)) {
     errors.push("Invalid email.");
   }
   if (!category) errors.push("Missing category.");
