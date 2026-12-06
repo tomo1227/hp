@@ -145,5 +145,32 @@
   "github.copilot.chat.commitMessageGeneration.instructions": [
     { "file": ".agents/skills/git-commit/SKILL.md" },
     { "file": "CONTRIBUTING.md" }
-  ]
+  ],
+  "chat.defaultConfiguration": {
+    "mode": "interactive",
+    "approvals": "manual"
+  },
+  "chat.tools.terminal.enableAutoApprove": true,
+  "chat.tools.terminal.autoApprove": {
+    "brew": false,
+    "pip": false,
+    "pip3": false,
+    "uv": false,
+    "poetry": false,
+    "conda": false,
+    "npm install -g": false,
+    "pnpm add -g": false,
+    "bun add": false,
+    "cargo install": false,
+    "go install": false,
+    "gem install": false,
+    "apt": false,
+    "apt-get": false,
+    "sudo": false,
+    "curl": false,
+    "wget": false,
+    "chmod": false,
+    "chown": false,
+    "rm": false
+  }
 }
