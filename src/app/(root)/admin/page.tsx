@@ -4,7 +4,7 @@ import { evaluate } from "@mdx-js/mdx";
 import * as exifr from "exifr";
 import Image from "next/image";
 import type { ComponentType, ReactNode } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as runtime from "react/jsx-runtime";
 import remarkGfm from "remark-gfm";
 import { toFrontmatterDateTime } from "@/lib/date";
@@ -223,6 +223,61 @@ const buildPath = (
   return `src/_itineraries/${year}.json`;
 };
 
+const mdxPreviewComponents = {
+  BlogImage: (props: { src?: string; alt?: string }) => (
+    <figure className="admin-preview-image">
+      {props.src ? (
+        <Image
+          src={props.src}
+          alt={props.alt ?? ""}
+          width={1200}
+          height={800}
+          unoptimized
+        />
+      ) : (
+        <div className="admin-preview-empty">Missing image src</div>
+      )}
+    </figure>
+  ),
+  BlogLink: (props: {
+    href?: string;
+    openNewTab?: boolean;
+    children?: ReactNode;
+  }) => (
+    <a
+      href={props.href ?? "#"}
+      target={props.openNewTab ? "_blank" : undefined}
+      rel={props.openNewTab ? "noreferrer" : undefined}
+    >
+      {props.children}
+    </a>
+  ),
+  BlogCard: (props: { url?: string }) => (
+    <div className="admin-preview-card">
+      <div className="admin-preview-card-title">BlogCard</div>
+      <div className="admin-preview-card-url">{props.url ?? ""}</div>
+    </div>
+  ),
+  Accordion: (props: { title?: string; children?: ReactNode }) => (
+    <details className="admin-preview-accordion">
+      <summary>{props.title ?? "Accordion"}</summary>
+      <div>{props.children}</div>
+    </details>
+  ),
+  Note: (props: { title?: string; children?: ReactNode }) => (
+    <div className="admin-preview-note">
+      {props.title && <strong>{props.title}</strong>}
+      <div>{props.children}</div>
+    </div>
+  ),
+  Paid: (props: { children?: ReactNode }) => (
+    <div className="admin-preview-note">
+      <strong>Paid</strong>
+      <div>{props.children ?? "Locked content"}</div>
+    </div>
+  ),
+};
+
 export default function AdminPage() {
   const [authChecked, setAuthChecked] = useState(false);
   const [isAuthed, setIsAuthed] = useState(false);
@@ -368,64 +423,6 @@ export default function AdminPage() {
     };
   }, [type, isAuthed, itineraryYear, contentLocale]);
 
-  const mdxPreviewComponents = useMemo(
-    () => ({
-      BlogImage: (props: { src?: string; alt?: string }) => (
-        <figure className="admin-preview-image">
-          {props.src ? (
-            <Image
-              src={props.src}
-              alt={props.alt ?? ""}
-              width={1200}
-              height={800}
-              unoptimized
-            />
-          ) : (
-            <div className="admin-preview-empty">Missing image src</div>
-          )}
-        </figure>
-      ),
-      BlogLink: (props: {
-        href?: string;
-        openNewTab?: boolean;
-        children?: ReactNode;
-      }) => (
-        <a
-          href={props.href ?? "#"}
-          target={props.openNewTab ? "_blank" : undefined}
-          rel={props.openNewTab ? "noreferrer" : undefined}
-        >
-          {props.children}
-        </a>
-      ),
-      BlogCard: (props: { url?: string }) => (
-        <div className="admin-preview-card">
-          <div className="admin-preview-card-title">BlogCard</div>
-          <div className="admin-preview-card-url">{props.url ?? ""}</div>
-        </div>
-      ),
-      Accordion: (props: { title?: string; children?: ReactNode }) => (
-        <details className="admin-preview-accordion">
-          <summary>{props.title ?? "Accordion"}</summary>
-          <div>{props.children}</div>
-        </details>
-      ),
-      Note: (props: { title?: string; children?: ReactNode }) => (
-        <div className="admin-preview-note">
-          {props.title && <strong>{props.title}</strong>}
-          <div>{props.children}</div>
-        </div>
-      ),
-      Paid: (props: { children?: ReactNode }) => (
-        <div className="admin-preview-note">
-          <strong>Paid</strong>
-          <div>{props.children ?? "Locked content"}</div>
-        </div>
-      ),
-    }),
-    [],
-  );
-
   const [previewComponent, setPreviewComponent] =
     useState<ComponentType | null>(null);
   const [previewError, setPreviewError] = useState("");
@@ -460,7 +457,7 @@ export default function AdminPage() {
       cancelled = true;
       window.clearTimeout(timeoutId);
     };
-  }, [body, mdxPreviewComponents, type]);
+  }, [body, type]);
 
   const insertSnippet = (snippet: string) => {
     setBody((prev) => `${prev}\n${snippet}\n`);
