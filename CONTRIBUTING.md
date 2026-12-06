@@ -1,5 +1,9 @@
 # コントリビューションガイド
 
+## ブログカード（OGP）
+
+MDX の `BlogCard` に新しいリンク先を追加する場合は、[fetchOgp.ts](./src/lib/fetchOgp.ts) の `ogpUrls` に公開 HTTPS URL を追加してください。OGP API は登録済みの完全な URL にのみアクセスし、リダイレクトは追従しません。
+
 ## コミットメッセージ
 
 [Conventional Commits 1.0.0（日本語版）](https://www.conventionalcommits.org/ja/v1.0.0/) に従い、形式は `type(scope): summary` とします。
