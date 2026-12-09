@@ -286,10 +286,10 @@ importers:
     devDependencies:
       '@aws-amplify/backend':
         specifier: ^1.25.1
-        version: 1.25.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
+        version: 1.25.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
       '@aws-amplify/backend-cli':
-        specifier: ^1.9.0
-        version: 1.9.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
+        specifier: ^1.10.1
+        version: 1.10.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
       '@biomejs/biome':
         specifier: 2.6.9
         version: 2.6.9
@@ -420,13 +420,13 @@ packages:
       aws-cdk-lib: ^2.257.0
       constructs: ^10.6.0
 
-  '@aws-amplify/backend-cli@1.9.0':
-    resolution: {integrity: sha512-vy1RqB8Bdqy42yWI02StfqGvBqZd7DoFHhj2Y5xtj9VEcgnlEFsuXRimK4bKMflU3s7ieaOuHzLc1Owufiqv7Q==}
+  '@aws-amplify/backend-cli@1.10.1':
+    resolution: {integrity: sha512-CFsyojoWsEqS3RsuaUJOd8E9hUKFPwtIxpNCNUI1se/5V6YjpBAFUi/0Fo6Fop+2R4wN0p1jM24p1uC//C1NUA==}
     engines: {node: ^18.19.0 || ^20.6.0 || >=22}
     hasBin: true
     peerDependencies:
       '@aws-sdk/types': ^3.734.0
-      aws-cdk-lib: ^2.234.1
+      aws-cdk-lib: ^2.257.0
 
   '@aws-amplify/backend-data@1.9.0':
     resolution: {integrity: sha512-dhoHnslrWuawqMC4HJSZ2G/uQInhhWHWT7fTzpooDgGDuIg8GEvtUKtYhogjxHmdsw/X9lQGtbWK4uQW8ZC1Fw==}
@@ -434,11 +434,10 @@ packages:
       aws-cdk-lib: ^2.257.0
       constructs: ^10.6.0
 
-  '@aws-amplify/backend-deployer@2.2.0':
-    resolution: {integrity: sha512-XdSaOZ5wlmmwVB/FCNu4KFiHB+3Ibc74TNL7ZflPKnt+OMdzfnTau+sa2vY7xSBFhLrOMLwVJtke8AQ3XNgSwQ==}
+  '@aws-amplify/backend-deployer@2.3.2':
+    resolution: {integrity: sha512-JfQySnmzlT3HK5/Bvhi0BSCBt1ZlF5auYu1bqE8u3qQVIwz4ZeBsfUVZa35bYELTl7aWPgfvmpngXkWG1qgwNQ==}
     peerDependencies:
-      aws-cdk-lib: ^2.234.1
-      typescript: ^5.0.0
+      aws-cdk-lib: ^2.257.0
 
   '@aws-amplify/backend-function@1.19.0':
     resolution: {integrity: sha512-jQ/y+Pgz+6muSNHjufrkns34B34zFi50/8cd/hraKW6f31gHIiiqms3cHCbR/Guy2rjMfrApd1zNpWmBLR430A==}
@@ -471,15 +470,8 @@ packages:
       aws-cdk-lib: ^2.257.0
       constructs: ^10.6.0
 
-  '@aws-amplify/cli-core@2.2.6':
-    resolution: {integrity: sha512-0zYNXSGIItymz6IsvP8OpAyoYrXaXef5L+Aae0UvZuzBqdlrCmFJ3UhB6ti98mf1POaI7BgBapdGBvJtwL0Okw==}
-
-  '@aws-amplify/client-config@1.11.0':
-    resolution: {integrity: sha512-vQDkcAxrPSFmkkzzalgZ1TDkcoSES08mMaD40eWsriNoV0i7cV3owtZK7Oy9KPLbWZfQuhttzOubwoqGfal9Uw==}
-    peerDependencies:
-      '@aws-sdk/client-amplify': ^3.750.0
-      '@aws-sdk/client-cloudformation': ^3.750.0
-      '@aws-sdk/client-s3': ^3.750.0
+  '@aws-amplify/cli-core@2.2.7':
+    resolution: {integrity: sha512-LvZMEcl0Pj6ehc3yFj6lt1+gcg62jyk0xrxw8Nu9RcUb/Vn2Iu1/2HkYrK6BSNdhljPH1OAzsbwMUI53cenrxQ==}
 
   '@aws-amplify/client-config@1.11.1':
     resolution: {integrity: sha512-p5Vw8SVlPq/zNKpXdmq6lb5sqLagUAQJ1ULv816JAFm7CRm28GEQeEmrvIhmve5sHrEkkb+DkBwBjwPtCZLMSQ==}
@@ -665,14 +657,6 @@ packages:
     peerDependencies:
       '@aws-amplify/core': ^6.19.0
 
-  '@aws-amplify/deployed-backend-client@1.8.2':
-    resolution: {integrity: sha512-4qF3tZv65JrV5FBr8JYElmO/hRcltx9tLxtGy4FSI+XGeQW2Fg7juIObd5rvBm30Z8ncrjP4YoBXV4QbpOVBzA==}
-    peerDependencies:
-      '@aws-sdk/client-amplify': ^3.750.0
-      '@aws-sdk/client-cloudformation': ^3.750.0
-      '@aws-sdk/client-s3': ^3.750.0
-      '@aws-sdk/types': ^3.734.0
-
   '@aws-amplify/deployed-backend-client@1.8.3':
     resolution: {integrity: sha512-coyd6XDK63GXP7W8ytjSM9tVr3gy/zFm7U/QI5ZHS7Uxm3Xr5P3OBRWY0Aj8/4sSK62VCZ+wfQpX8fFnbRxfkQ==}
     peerDependencies:
@@ -681,8 +665,8 @@ packages:
       '@aws-sdk/client-s3': ^3.750.0
       '@aws-sdk/types': ^3.734.0
 
-  '@aws-amplify/form-generator@1.2.7':
-    resolution: {integrity: sha512-VqZ3XtfSdNltH5cJhj4VThLgjJhxY3xl26JtHBDG0wLVjhzOZO4KDPqXtV32I8ylgQJuWdDa9B2T0xA0nDClvQ==}
+  '@aws-amplify/form-generator@1.2.8':
+    resolution: {integrity: sha512-d02FykvsOc7vLYwLCK5xDzr6S7+QfUy7yiah3yJprk81vLA2WHfBNtAZOTy8nP85cAiVpuvGQ/IzFUAjLr1o5Q==}
 
   '@aws-amplify/graphql-api-construct@1.22.5':
     resolution: {integrity: sha512-VZXN4iA6/okD5D7lmmsfRA6t38zeyc5jvhxTIvXkUEK6ZMRwv8mounpp9SHbCHOyvSCS7CWBmpIeoShHnUUNQQ==}
@@ -869,11 +853,15 @@ packages:
     engines: {node: '>=10.0.0'}
     hasBin: true
 
-  '@aws-amplify/model-generator@1.2.4':
-    resolution: {integrity: sha512-IkizLD4r+4X4HDXesys59FJTUBCbfyUjI1N1ShTMa7jZOoIFLwtksc7FJ2O5j8ibgR6yICtKRnN99nxhoz96Qg==}
+  '@aws-amplify/hosting@1.0.1':
+    resolution: {integrity: sha512-kI8Qw201xHdus+wGbmz5WPqAdporoNy/PnC6vTbrOt4JrFKw4wXIzKkN575N1+E7BTat5VLP5OJXLR2qqEmSrA==}
     peerDependencies:
-      '@aws-sdk/client-amplify': ^3.750.0
-      '@aws-sdk/client-cloudformation': ^3.750.0
+      '@opennextjs/aws': '>=3.10.0'
+      aws-cdk-lib: ^2.257.0
+      constructs: ^10.6.0
+    peerDependenciesMeta:
+      '@opennextjs/aws':
+        optional: true
 
   '@aws-amplify/model-generator@1.2.5':
     resolution: {integrity: sha512-iJp2C8xklwX/0bk6svsVxd7xXBFhgpJcwTMhEqU03KE9I9x5WzVuW1az1c/3cxd7+2XlLfH4V48JktwpT1mASA==}
@@ -912,8 +900,8 @@ packages:
       aws-cdk-lib: ^2.257.0
       constructs: ^10.6.0
 
-  '@aws-amplify/sandbox@2.3.0':
-    resolution: {integrity: sha512-Sdq9+S8C5j6uCOexJj/+ZVuwlFuj5GFCveNsxy5qadMGvTSVUK2sKcmSdtlUR5neHSlkYk/plrmaojlmCsWzcg==}
+  '@aws-amplify/sandbox@2.3.1':
+    resolution: {integrity: sha512-qOIyGZdiukpwbBJ9QA489k13tMsRSoZAsDuIige29jmZpQr2gDO7zmLw4N5BIPG7Nkd6XE5N/ipM4eTPTUOGRA==}
 
   '@aws-amplify/schema-generator@1.4.1':
     resolution: {integrity: sha512-sRE1rQZYp6yn0GFgnr8eB5QOOVUu1yP5Lty7uEJPrVye/wSm7yEXAA9w+yQ3RzYa5W2NEj/XAP0oEd4K6tI9kQ==}
@@ -922,6 +910,40 @@ packages:
     resolution: {integrity: sha512-XHHxh3H9No0n2LbqzUhM2rQ/e/XeY3475Iubl4XxeNkp35qQhoJD6KaL/PHBgYRyrHo+8Hfbt5dBFGwCnGdF5A==}
     peerDependencies:
       '@aws-amplify/core': ^6.19.0
+
+  '@aws-blocks/hosting@0.3.1':
+    resolution: {integrity: sha512-chrh3ID2OhOlHQf/IOTdeT1taTUoojRs5LM6tjIdz0JXJH/sr1uBgjLblntWx3879ko9CtVkbePzc3u76lJZTg==}
+    hasBin: true
+    peerDependencies:
+      '@opennextjs/aws': '>=3.10.0'
+      aws-cdk-lib: ^2.257.0
+      constructs: ^10.6.0
+      typescript: '>=5.3.0'
+    peerDependenciesMeta:
+      '@opennextjs/aws':
+        optional: true
+      typescript:
+        optional: true
+
+  '@aws-blocks/hosting@0.5.0':
+    resolution: {integrity: sha512-/9oM46+9Csfa/UNNDutHNHmqsmnPdESQtpUFDx+N+W/i/fPHQQm/TzEOpnToGIUCxx54JmD6PvYsCvVe2AF7xw==}
+    hasBin: true
+    peerDependencies:
+      '@opennextjs/aws': '>=3.10.0 <5.0.0'
+      aws-cdk-lib: ^2.257.0
+      constructs: ^10.6.0
+      typescript: '>=5.3.0'
+    peerDependenciesMeta:
+      '@opennextjs/aws':
+        optional: true
+      typescript:
+        optional: true
+
+  '@aws-blocks/pipeline@0.2.4':
+    resolution: {integrity: sha512-zrInLM9qy0qJ6+vOZCy4haCi/U5YqOqIwzRV5THAh5hJ+Anlw/yEb7XC6PMicuxmW05m/cMrMnkLuBXzjb7brQ==}
+    peerDependencies:
+      aws-cdk-lib: ^2.257.0
+      constructs: ^10.6.0
 
   '@aws-cdk/asset-awscli-v1@2.2.292':
     resolution: {integrity: sha512-d4aMFsAFj19FtxVyw8IzlUKv5Zu4sIvgnEjI2IU6IWBJgVbJ4aFnadANqYa+6MwB1CQbGOg0jh8WE77M+Nb/9A==}
@@ -952,8 +974,21 @@ packages:
     peerDependencies:
       '@aws-cdk/cloud-assembly-schema': '>=54.21.0'
 
+  '@aws-cdk/cloud-assembly-api@3.1.0':
+    resolution: {integrity: sha512-3PJALOxgxEJVBJiKAIZTpCSsMNmwRbiupGL83VNmMn0O9NYmL+oOumvkesRiPql3oKB/rVWXjhVwoYY0QZ0vvQ==}
+    engines: {node: '>= 18.0.0'}
+    peerDependencies:
+      '@aws-cdk/cloud-assembly-schema': '>=55.7.0'
+
   '@aws-cdk/cloud-assembly-schema@54.21.0':
     resolution: {integrity: sha512-URh+k3/xG+e48lF41qBn/J8TzxwBaHt7Wsg5ZF+W4l76yiPhFmW7atV0BMVrWy7jh4SGO+yCuuqJe+CNjSk31w==}
+    engines: {node: '>= 18.0.0'}
+    bundledDependencies:
+      - jsonschema
+      - semver
+
+  '@aws-cdk/cloud-assembly-schema@55.7.0':
+    resolution: {integrity: sha512-sgGkFDggs9mKQgUrpnMgCDq/suZ6mVpT1925rpemR1M8wempVtVtbT6WeEWsS15jZoxKY9a9xqSQbyG+BdT5aA==}
     engines: {node: '>= 18.0.0'}
     bundledDependencies:
       - jsonschema
@@ -986,6 +1021,12 @@ packages:
     peerDependencies:
       '@aws-cdk/cli-plugin-contract': ^2
 
+  '@aws-cdk/toolkit-lib@1.46.2':
+    resolution: {integrity: sha512-5mFsbg13BZWuBf2N12eYvC6BED8/NBwIyntqwR3tT2Xr8XBbzIZ6QAyGswvsNyH0A+3gHtA40CnDCPHQZg8Uyw==}
+    engines: {node: '>= 18.0.0'}
+    peerDependencies:
+      '@aws-cdk/cli-plugin-contract': ^2
+
   '@aws-crypto/crc32@5.2.0':
     resolution: {integrity: sha512-nLbCWqQNgUiwwtFsen1AdzAtvuLRsQS8rYgMuxCrdKf9kOssamGLuPwyTY9wyYblNr9+1XM8v6zoDTPPSIeANg==}
     engines: {node: '>=16.0.0'}
@@ -1005,6 +1046,10 @@ packages:
 
   '@aws-sdk/checksums@3.1000.29':
     resolution: {integrity: sha512-Dtu0gr4dnATZAPwEYbpCsG+MpLM7OAliy2gTepEFQwl1vZ6DL3QMH2FveMa3HLvPsOdhJsPRB3KtxVhph9T75A==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/checksums@3.1002.8':
+    resolution: {integrity: sha512-ZyhZXsDqSDjJaOeg5w22mjeJK0bb9W2zWURxyDBCBxO1IoaAmKfZtbldEsjZn4TdCYojcfTP2Ei/4gBmma9RzA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-amplify@3.1121.0':
@@ -1029,6 +1074,14 @@ packages:
 
   '@aws-sdk/client-cloudformation@3.1121.0':
     resolution: {integrity: sha512-Bgq3DGWqogGuz30RYf1x4Ibty5SbPI2d+E7D6A+hJtlQ+x/H98tP8/RWuV7AWfo49vSDJh20cVoABPsIxPqJoQ==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/client-cloudfront-keyvaluestore@3.1185.0':
+    resolution: {integrity: sha512-sihM3+xHJlTKaCD4DuPMbXTt74btdnGna8I3mhVgvmaYmtLHZNdS4gBArbmGCOauNxiPbBRj3ByIHswS+5J2aA==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/client-cloudtrail@3.1185.0':
+    resolution: {integrity: sha512-R160XoJWZBKXj61gT/5vrhWJok0SzfHzzBO+l8dFDewY1XYD3FPnzUEjIqR89N2sNc2gis4nc8JQp8/AeSijQA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-cloudwatch-logs@3.1121.0':
@@ -1071,6 +1124,10 @@ packages:
     resolution: {integrity: sha512-zE7Z+jeKxCULk+m7XCZguZtBeWbreEZYtJcDrSkPJoAW9esux3Fx66+wp5WQVY8T4X5dYdsYymGvPIhEfTQpew==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/client-lambda-web@3.1185.0':
+    resolution: {integrity: sha512-nGltbH6/01Rh13VAcJ+8IhFwFrhpt6Zm1JikFfJqGFmvx1dPWzcpbF1Ln7S+IPSyIFrcIZFBWGf02GtzHL3+jQ==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/client-lambda@3.1121.0':
     resolution: {integrity: sha512-usBd5zr+q3UuLEY+eHi4pCZbuhgb0xsSvRF9sFW9e5l9cFi6UIk9+cYVrJgM2EMRHqe/tbdC/QXBQ/nQDYHmnQ==}
     engines: {node: '>=20.0.0'}
@@ -1091,8 +1148,16 @@ packages:
     resolution: {integrity: sha512-hBnoqaVBeWdkgXcJElMXA2yUZWkBCBntu2qmN+tfqmzC+j4LzJC3ox8qIgS2WdMS1cb8UwyBogUVrkRXybNm0A==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/client-s3@3.1185.0':
+    resolution: {integrity: sha512-bKxPVMUeCJjCp6laUWj31+cczGKNwSOOZ9Nmdcw5bkLRVo9nQ6XhLBNpypfgBIbF//Eta9xj9xQVKTNjRhF5Hw==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/client-secrets-manager@3.1121.0':
     resolution: {integrity: sha512-kx66Imv5DomVdd5uwai10Dhf0zZg9Z3EODxJCYRGjmaD0GR08GkvuIPPIqE+ZmpHANCWbur9UKpgyXGJzk60pg==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/client-secrets-manager@3.1185.0':
+    resolution: {integrity: sha512-9xc0WaL32DJcC/bV+jx9Ge4BRWbrXb/JoAPpphZq+8ydBUSRFod2zKXWQFnXgoe9tISSvaK9wTcTwCTLORuVXA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-sfn@3.1121.0':
@@ -1101,6 +1166,10 @@ packages:
 
   '@aws-sdk/client-ssm@3.1121.0':
     resolution: {integrity: sha512-NZejFZ6NIdHqz1v27W9WLUY1vSgJq7u3FfJeEfK0Us1J2QHQIBn79jenEUGu1RcITKs8RH716vEhoi3IGTaT2Q==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/client-ssm@3.1185.0':
+    resolution: {integrity: sha512-DFU0KlUrx9hmsa2TtDlAGu5Hg4iQa5ddwrdqwm83VLwy31YBhzqVxMaT51kADvJ3QNqCCZpEJGOUGztcQ4qX6A==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-sts@3.1121.0':
@@ -1115,6 +1184,10 @@ packages:
     resolution: {integrity: sha512-N3XKZdfa+Dcm7Kl8NJnaaHLx860Ts3QYHOraj/wuKOYHqqCApQBIKwzSxrpwZdwrqfbPt7BvJdYVhVMPpsRoGA==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/core@3.981.3':
+    resolution: {integrity: sha512-lJO8Trx8KKaI6Q75Zl1tvi/HcCtVCJOse1OJ3pZJGu5U0Ud73ATw++5ZfExfBJTNlkhu0UspaF6jbkT9ueeTdQ==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/credential-provider-cognito-identity@3.972.69':
     resolution: {integrity: sha512-vpsh9VWmQVC/nsdzf72F2yUMBOFT1aq+hoLseYV03zjVXVHkjqSNJskFRKPFxc3MRFrHNbSSmOwsbYE15u9ecw==}
     engines: {node: '>=20.0.0'}
@@ -1123,16 +1196,36 @@ packages:
     resolution: {integrity: sha512-H404B7dJl2mCrBqahDEYsanB0xhdDp6tXnXcTUnXmmpy2Q3J0Ho0bUajZ2jr/RdwzCyS59Gi8xXIFwPLGBl6Uw==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/credential-provider-env@3.972.87':
+    resolution: {integrity: sha512-pNJu3e53eT3qE52CXQdWioYOOvc0GH/CaRMYTPPg9cayIVeEBnYpwcb6zuWgl6f17S+mwOSTjZW+9WiNUOsTvg==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/credential-provider-http@3.972.72':
     resolution: {integrity: sha512-X98zYOrVOeuosCX+6ktf29FC2N2GHPLia7qv6mzPzTc+RPAuHWCDS++Z6JK7eGYqb/v6uaW7bAXaOvDBfol+0w==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/credential-provider-http@3.972.90':
+    resolution: {integrity: sha512-/LPa/r97SuTV7rmNn1T9oJAOlqi/okigvNp5I5S0LTHlJD6JSbG6tCev8ICew8HyzardwuHSOygXxDWDLLoLLQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-ini@3.973.15':
     resolution: {integrity: sha512-Rykg6s5ceBuynMOGWgoowO4N+27JfnqXAnVaSunZl0hOO1XodSrxGNz6sCEbnmS0lAfQZDKyb3fbr46gSuv6Sg==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/credential-provider-ini@3.973.34':
+    resolution: {integrity: sha512-iB8gL3WvUMv9YVWedFTYPeDJGfOJL21lQ8ZKUe4F/j/crD0XSq6lyRHt7mFQVfesQU+cA1f/Y1YleBq5q8rHeQ==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/credential-provider-login@3.972.77':
     resolution: {integrity: sha512-Jb59xfEISoN5mmbnA+HYqdtrSX3CgCtJoof+V5D8/TgUI56W63GEEd5Y58WijU3Ou6+WEgaLD1feVzaRXV5IDQ==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/credential-provider-login@3.972.95':
+    resolution: {integrity: sha512-gD5ngHIHqFNjvNg/XHQoy1NHGgIELsGnMYvzs2QCmp4ngQ030hu6sGPRFrtXqophyde4TshHfzN+RF5WoUguYA==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/credential-provider-node@3.972.101':
+    resolution: {integrity: sha512-dYlRb0q3I8o8MUkU1t5RW6zJh4IHXmOT/swLkHEKOQPgufAqVIKLSMNMkD4pIejnXmBbbnaezT4AC9RjRlP+nQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-node@3.972.81':
@@ -1143,12 +1236,24 @@ packages:
     resolution: {integrity: sha512-2ry03fGRJr4sV3jI+ocjj5JqALnFD6ymM5KiNCDZMvq8bX2GSbE0vji4aM43TVCl2nXqqLRZaUxdq/KeWRAY4Q==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/credential-provider-process@3.972.87':
+    resolution: {integrity: sha512-TTZ7LLiX5Rytc7N/vulzIoPBEcDxWZQxbo2Ij+GKl0SBjedAFCEtz4rytIsWonW7rk5vmHA0bEYkBFDI2GXcRg==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/credential-provider-sso@3.973.14':
     resolution: {integrity: sha512-jkhg/8ocAAoc0RFyLMhCw+/zZh7gystQgd4F4hznNa8P4Cc501PQmxd+jGLiMHodPJ+7Zv/3znM62gZojyasmA==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/credential-provider-sso@3.973.31':
+    resolution: {integrity: sha512-S81T7/nz97/umklJnIBmfIkidSeSaCnKPt9gu9/hlMk32irizjkdIXjkYlxE7kKDHKF5C3CZW6KoBLJqGnE4ag==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/credential-provider-web-identity@3.972.76':
     resolution: {integrity: sha512-d3AGyVu759PGr35mEB2s22xxlNEA5rpdxtSPJthfPFJvoQ8dt357iVPECqWfUxXp1toJAvKmbtcIYVGigaGsCA==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/credential-provider-web-identity@3.972.93':
+    resolution: {integrity: sha512-77+EJoxk3zV3osIHq3jpMDdwnqlx24xuT2GQ+QPYaudRekXcQ6tdJho4E93eLDig0DTyXtzGxK+3HrOYXN4Y5w==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-providers@3.1121.0':
@@ -1193,12 +1298,20 @@ packages:
     resolution: {integrity: sha512-wMIsNumRVKaNMKhvU/s9VrdEwE8S6gSzXp4RygFG5BEMnGkkXf8cjh8zf7cKJBpUDpqTWqwbz5isEgp9rH6Lng==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/middleware-sdk-s3@3.972.93':
+    resolution: {integrity: sha512-9vyucsc8JyOGezLAlaD2ylqADBqKTk6L9xgZpKxWonepXSYnn1PxblM1+z16YAbxtPJp4xjbteyXBBH5Y1CxEA==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/middleware-user-agent@3.972.38':
     resolution: {integrity: sha512-iz+B29TXcAZsJpwB+AwG/TTGA5l/VnmMZ2UxtiySOZjI6gCdmviXPwdgzcmuazMy16rXoPY4mYCGe7zdNKfx5A==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/nested-clients@3.997.44':
     resolution: {integrity: sha512-NhEgryjlBF9w38ZXqGymQV28IhkYa1mKhlbYnqIis57AYwWGVYfUPgg/qC2rLRqOUfblxx++irvju10kVTa8Vw==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/nested-clients@3.998.6':
+    resolution: {integrity: sha512-e9lyMp9sAlqvgrg6MAx01f0ydpVeXNAKFVLFnnX6yqj9PF2QhHv9kSFilJBKDUD++qJITCMl7MohN98FbOjPRQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/region-config-resolver@3.972.48':
@@ -1217,8 +1330,20 @@ packages:
     resolution: {integrity: sha512-6W6SjGc8OXUhMzNxU1X922ghD+PP1XvzmCk5Scui0jaYsLezycMYR1RaLp5xTIOUrhTXyb4DnAbPr3fBgmdnzg==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/signature-v4-multi-region@3.996.53':
+    resolution: {integrity: sha512-Qsy2NibCVCoacZk3thQzWJ9OIsec64cCRhH+6vO/ugqty71Km/w+vnqX4dcJzj6ExaTmE4C1t6qei8Xg6I0W7w==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/signature-v4a@3.1138.0':
+    resolution: {integrity: sha512-HMLRQOzl4KNOmP9vSZbY3AeKhhl4yG8ZSzVe4RuCsNfmcHZVB+BvuQ7dxvQByXr+caLzpfqGWkxMDNmdIfEb2Q==}
+    engines: {node: '>=20.0.0'}
+
   '@aws-sdk/token-providers@3.1116.0':
     resolution: {integrity: sha512-ygIivKqh8aHzNkucOCXHyIBgBpLPfrSI0mCqXF+vLBsPTUKqj0VSqAY0GFPe7lQl4HntjOcQ+KSyS7oUV2C54Q==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/token-providers@3.1185.0':
+    resolution: {integrity: sha512-9fVb5fMD/AFPbI/SKmC4hkt7JtjAvLPrx8GyUOz3x2Zth4rROGdABE4YID4RMEWBjL5yrxdTohXFwrSt6OvrAw==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/types@3.974.5':
@@ -1227,6 +1352,10 @@ packages:
 
   '@aws-sdk/types@3.975.1':
     resolution: {integrity: sha512-7rGxUkCB2QPoQOeJmonmAICTN2zrH+fpmi1p4Iwu72lnxNaMhOgqcbpyddifnM1DBb19TWQ1u6z/XjkaFNEDWw==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/types@3.975.2':
+    resolution: {integrity: sha512-i5x3rnVFwM3ILVRDwCYDEFME/ij1peaqXyS0QiQprTMlUSkjIDp/YQ54KvUkKSjowovJstHVkqafog25RzfTTg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/util-arn-parser@3.972.3':
@@ -1259,6 +1388,10 @@ packages:
 
   '@aws-sdk/xml-builder@3.972.43':
     resolution: {integrity: sha512-rG8QVx4DOrJWptsogu1Aq+CDsnPKaBrAlJpKLxrJrIDXAq1ElnW0yQjjBnlWSXll0cDakCG6UDvaqwz0A9d9Og==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/xml-builder@3.972.44':
+    resolution: {integrity: sha512-X3QR1tGXXyvaN3KXkFK+B6w9z26E7aiZsqleqCI6jY9g2Byajrindz8ogVvpfgsrBbmM5myvaWZmFSbtIImBIQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws/lambda-invoke-store@0.2.4':
@@ -2674,8 +2807,16 @@ packages:
     resolution: {integrity: sha512-24LyiHSY0R/MLcbTylurWXU6Uy4lzI6KJgsdzxkNnjT9/OLWc2zGPb/3k5AM1f0vcgCGrExanUG339t+TBiIrA==}
     engines: {node: '>=18.0.0'}
 
+  '@smithy/core@3.42.0':
+    resolution: {integrity: sha512-qyh3zXvxCWOLWa6cyQEsyEDDIwUoBExz6cp5Aj2LOwbO3mgrFB8POL0wggbCXRrUt7gRDkgmVH3w2TP/UBiuFA==}
+    engines: {node: '>=18.0.0'}
+
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}
+    engines: {node: '>=18.0.0'}
+
+  '@smithy/credential-provider-imds@4.6.0':
+    resolution: {integrity: sha512-cqIzl6UkKl2O/KvGhO0Ebgq72POAsYp6n65n5Zh2CtCCcCaMsaG0D8f58j0uI/M7YlYn9Lplc6e/jtQzCc/bOA==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/eventstream-codec@4.2.14':
@@ -2700,6 +2841,10 @@ packages:
 
   '@smithy/fetch-http-handler@5.7.2':
     resolution: {integrity: sha512-nZyWTmSpJEXl6VtWVMBJve/7x12DZu6sIX1z1a+ZMaHlQQRs9Zpu6NbTe/gmxYXVRpkjxyDYpZ5gx2IM6f/Wkw==}
+    engines: {node: '>=18.0.0'}
+
+  '@smithy/fetch-http-handler@5.8.1':
+    resolution: {integrity: sha512-h8BdMUrUBhMhMaeK7QqAdINRZezCGuYOCpcOZZ1ewxbHST9rdTd09xwNpvLTYfzDRehxQiReK4SKbdYZxBA+ew==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/hash-node@4.2.14':
@@ -2757,6 +2902,10 @@ packages:
     resolution: {integrity: sha512-2jY1tSpERfPfWqyBV2pH+iGFaghVsIJszJNsT7hxtQYhVJpWDyc0LqOWI+nXOxOAHaEfZ4PXXtp1wW1TGpHhkA==}
     engines: {node: '>=18.0.0'}
 
+  '@smithy/node-http-handler@4.14.2':
+    resolution: {integrity: sha512-i1uORV1v3qBqP43ayRKzIdm1q5x14tf8N4Dd06/QUX1Szm6VxHMrTsu20X5E63UFsaNZCRjI4SXG0jDmqYa+3w==}
+    engines: {node: '>=18.0.0'}
+
   '@smithy/property-provider@4.2.14':
     resolution: {integrity: sha512-WuM31CgfsnQ/10i7NYr0PyxqknD72Y5uMfUMVSniPjbEPceiTErb4eIqJQ+pdxNEAUEWrewrGjIRjVbVHsxZiQ==}
     engines: {node: '>=18.0.0'}
@@ -2789,6 +2938,14 @@ packages:
     resolution: {integrity: sha512-WPjdr5oWOk1LArpI4pavu+fSo+/evi0Re1olxGvqwuZopd4gYR1UGCi+Soyn/IjmafqbWs+ZC+3AKxJS3ZpwUg==}
     engines: {node: '>=18.0.0'}
 
+  '@smithy/signature-v4@5.7.6':
+    resolution: {integrity: sha512-pUD4rYByPT0JzealoFbIO5XkyeJxYjrXCjMAdKL16pOKH4aVIY3PnD3RUfWrHv0/NLxQDV4r/uS6RVDdB3sANw==}
+    engines: {node: '>=18.0.0'}
+
+  '@smithy/signature-v4a@3.6.2':
+    resolution: {integrity: sha512-M5CXsK13/spy3QNudWMdcccGZFU4AKV4/7ixZ4heoowpSgJwOWcfvrHPFTekxaOmrpFA4is/of6B1OPdPz/9Yg==}
+    engines: {node: '>=18.0.0'}
+
   '@smithy/smithy-client@4.12.13':
     resolution: {integrity: sha512-y/Pcj1V9+qG98gyu1gvftHB7rDpdh+7kIBIggs55yGm3JdtBV8GT8IFF3a1qxZ79QnaJHX9GXzvBG6tAd+czJA==}
     engines: {node: '>=18.0.0'}
@@ -2810,6 +2967,10 @@ packages:
 
   '@smithy/types@4.20.0':
     resolution: {integrity: sha512-lCA6QG22dPk9ecHbv91jDQZsmtPUjdS1aE2Il6NNPqe7DrYc0dZQi6DhcESk2KYXH2sp5xbAcGdYMZDFnuzA2A==}
+    engines: {node: '>=18.0.0'}
+
+  '@smithy/types@4.21.0':
+    resolution: {integrity: sha512-4zXqqxCPZFUQ5ByaqaCrMCiaKo2aJ7df05sVEy+hdWMtDzNXIkPoy8S0ZpgYZSrBAii/3YtLAAkfq92lNeEd0g==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/url-parser@4.2.14':
@@ -2907,6 +3068,9 @@ packages:
   '@smithy/uuid@1.1.2':
     resolution: {integrity: sha512-O/IEdcCUKkubz60tFbGA7ceITTAJsty+lBjNoorP4Z6XRqaFb/OjQjZODophEcuq68nKm6/0r+6/lLQ+XVpk8g==}
     engines: {node: '>=18.0.0'}
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
   '@stripe/react-stripe-js@6.8.0':
     resolution: {integrity: sha512-nRrPkos00CmUeqXHxtJkXmSbl9/6ybGI4jVebzsiA6QaE5A4iw9dn1C4hUx2tBmQQV2e6pm2aLkPYov4hdta2w==}
@@ -3470,6 +3634,9 @@ packages:
   cdk-from-cfn@0.304.0:
     resolution: {integrity: sha512-OLw/T42SqnlU3DERX0R1e9R/VaLVDuMwKAFONm9nzIineHANqnXRg9u83FAyEzaf9sOvN4qCCDlsjAp29WnTHw==}
 
+  cdk-from-cfn@0.342.0:
+    resolution: {integrity: sha512-ZgHzOVlm/hI4oBRvaQgAWgduysrii9/OufH8grdJLUbX5JAHfm99kzJEpD7+IzKyqwwRAV+wA+2A+txJ0uwR3w==}
+
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
     engines: {node: '>=4'}
@@ -3608,6 +3775,9 @@ packages:
 
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
+
+  confbox@0.1.8:
+    resolution: {integrity: sha512-RMtmw0iFkeR4YV+fUOSucriAQNb9g8zFR52MWCtl+cCZOFRNL6zeB395vPzFhEjjn4fMxXudmELnl/KF/WrK6w==}
 
   constant-case@3.0.4:
     resolution: {integrity: sha512-I2hSBi7Vvs7BEuJDr5dDHfzb/Ruj3FyvFyh7KLilAjNQw3Be+xgqUBA2W6scVEcL0hL1dwPRtIqEPVUCKkSsyQ==}
@@ -4922,6 +5092,10 @@ packages:
       canvas:
         optional: true
 
+  local-pkg@0.5.1:
+    resolution: {integrity: sha512-9rrA30MRRP3gBD3HTGnC6cDFpaE1kVDWxWgqWJUN0RvDNAo+Nz/9GxB+nHOH0ifbVFy0hSA1V6vFDvnx54lTEQ==}
+    engines: {node: '>=14'}
+
   locate-path@5.0.0:
     resolution: {integrity: sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g==}
     engines: {node: '>=8'}
@@ -4967,10 +5141,6 @@ packages:
 
   lower-case@2.0.2:
     resolution: {integrity: sha512-7fm3l3NAF9WfN6W3JOmf5drwpVqX78JtoGJ3A6W0a6ZnldM41w2fV5D490psKFTpMds8TJse/eHLFFsNHHjHgg==}
-
-  lru-cache@11.5.2:
-    resolution: {integrity: sha512-4pfM1Ff0x50o0tQwb5ucw/RzNyD0/YJME6IVcStalZuMWxdt3sR3huStTtxz4PUmvZfRguvDejasvQ2kifR11g==}
-    engines: {node: 20 || >=22}
 
   lru-cache@11.5.4:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
@@ -5213,6 +5383,9 @@ packages:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
 
+  mlly@1.8.2:
+    resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
+
   ms@2.1.2:
     resolution: {integrity: sha512-sGkPx+VjMtmA6MX27oA4FBFELFCZZ4S4XqeGOXCv68tT+jb3vk/RyaKWP0PTKyWtmLSM0b+adUTEvbs1PEaH2w==}
 
@@ -5405,6 +5578,9 @@ packages:
   param-case@3.0.4:
     resolution: {integrity: sha512-RXlj7zCYokReqWpOPH9oYivUzLYZ5vAPIfEmCTNViosC78F8F0H9y7T7gG2M39ymgutxF5gcFEsyZQSph9Bp3A==}
 
+  parse-cache-control@1.0.1:
+    resolution: {integrity: sha512-60zvsJReQPX5/QP0Kzfd/VrpjScIQ7SHBW6bFCYfEP+fp0Eppr1SHhIO5nd1PjZtvclzSzES9D/p5nFJurwfWg==}
+
   parse-entities@4.0.2:
     resolution: {integrity: sha512-GG2AQYWoLgL877gQIKeRPGO1xF9+eG1ujIb5soS5gPvLQ1y2o8FL90w2QWNdf9I361Mpp7726c+lj3U0qK1uGw==}
 
@@ -5474,6 +5650,9 @@ packages:
     resolution: {integrity: sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==}
     engines: {node: '>=8'}
 
+  pathe@2.0.3:
+    resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
+
   pdfkit@0.19.1:
     resolution: {integrity: sha512-6Gzk+wDwTs4VSxsR5rCMTnIl5nlmkye1oWB0l2hDB1EX6ZNSIBroKQEv+2+fPPn+stVjyqzmsqRJVDfB9fo5DA==}
 
@@ -5528,6 +5707,9 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  pkg-types@1.3.1:
+    resolution: {integrity: sha512-/Jm5M4RvtBFVkKWRu2BLUTNP8/M2a+UwuAX+ae4770q1qVGtfjG+WTCupoZixokjmHiry8uI+dlY8KXYV5HVVQ==}
 
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
@@ -5834,6 +6016,11 @@ packages:
 
   semver@7.8.5:
     resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -6217,6 +6404,11 @@ packages:
     engines: {node: '>=4.2.0'}
     hasBin: true
 
+  typescript@5.8.3:
+    resolution: {integrity: sha512-p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
@@ -6225,6 +6417,9 @@ packages:
   ua-parser-js@1.0.41:
     resolution: {integrity: sha512-LbBDqdIC5s8iROCUjMbW1f5dJQTEFB1+KO9ogbvlb3nm9n4YHa5p4KTvFPWvh2Hs8gZMBuiB1/8+pdfe/tDPug==}
     hasBin: true
+
+  ufo@1.6.4:
+    resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
   uglify-js@3.19.3:
     resolution: {integrity: sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==}
@@ -6486,6 +6681,9 @@ packages:
   zod@3.25.17:
     resolution: {integrity: sha512-8hQzQ/kMOIFbwOgPrm9Sf9rtFHpFUMy4HvN0yEB0spw14aYi0uT5xG5CE2DB9cd51GWNsz+DNO7se1kztHMKnw==}
 
+  zod@3.25.76:
+    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -6612,12 +6810,12 @@ snapshots:
       - encoding
       - supports-color
 
-  '@aws-amplify/auth-construct@1.12.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
+  '@aws-amplify/auth-construct@1.12.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/util-arn-parser': 3.972.3
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
@@ -6633,12 +6831,12 @@ snapshots:
       '@smithy/types': 3.7.2
       tslib: 2.8.1
 
-  '@aws-amplify/backend-auth@1.10.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
+  '@aws-amplify/backend-auth@1.10.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
     dependencies:
-      '@aws-amplify/auth-construct': 1.12.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/auth-construct': 1.12.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
     transitivePeerDependencies:
@@ -6646,28 +6844,32 @@ snapshots:
       - '@aws-sdk/types'
       - zod
 
-  '@aws-amplify/backend-cli@1.9.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)':
+  '@aws-amplify/backend-cli@1.10.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)':
     dependencies:
-      '@aws-amplify/backend-deployer': 2.2.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)
+      '@aws-amplify/backend-deployer': 2.3.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-secret': 1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/cli-core': 2.2.6(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/client-config': 1.11.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
-      '@aws-amplify/deployed-backend-client': 1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/form-generator': 1.2.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)
-      '@aws-amplify/model-generator': 1.2.4(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/sandbox': 2.3.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(typescript@5.9.3)
-      '@aws-amplify/schema-generator': 1.4.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
+      '@aws-amplify/backend-secret': 1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/cli-core': 2.2.7(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/client-config': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
+      '@aws-amplify/deployed-backend-client': 1.8.3(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/form-generator': 1.2.8(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)
+      '@aws-amplify/hosting': 1.0.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)(zod@3.25.17)
+      '@aws-amplify/model-generator': 1.2.5(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/sandbox': 2.3.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
+      '@aws-amplify/schema-generator': 1.4.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
+      '@aws-blocks/hosting': 0.3.1(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)
       '@aws-sdk/client-amplify': 3.1121.0
       '@aws-sdk/client-cloudformation': 3.1121.0
       '@aws-sdk/client-s3': 3.1121.0
+      '@aws-sdk/client-secrets-manager': 3.1121.0
+      '@aws-sdk/client-ssm': 3.1121.0
       '@aws-sdk/client-sts': 3.1121.0
       '@aws-sdk/credential-provider-ini': 3.973.15
       '@aws-sdk/credential-providers': 3.1121.0
       '@aws-sdk/region-config-resolver': 3.972.48
-      '@aws-sdk/types': 3.975.1
+      '@aws-sdk/types': 3.975.2
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/context-async-hooks': 2.10.0(@opentelemetry/api@1.9.1)
       '@opentelemetry/sdk-trace-base': 2.10.0(@opentelemetry/api@1.9.1)
@@ -6683,6 +6885,7 @@ snapshots:
       zod: 3.25.17
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
+      - '@opennextjs/aws'
       - '@types/node'
       - better-sqlite3
       - constructs
@@ -6696,14 +6899,14 @@ snapshots:
       - tedious
       - typescript
 
-  '@aws-amplify/backend-data@1.9.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)':
+  '@aws-amplify/backend-data@1.9.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
       '@aws-amplify/data-construct': 1.17.10(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-amplify/data-schema-types': 1.3.1
       '@aws-amplify/graphql-generator': 0.5.4(supports-color@7.2.0)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
       graphql: 15.10.3
@@ -6714,43 +6917,43 @@ snapshots:
       - supports-color
       - zod
 
-  '@aws-amplify/backend-deployer@2.2.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)':
+  '@aws-amplify/backend-deployer@2.3.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-cdk/toolkit-lib': 1.32.0(@aws-cdk/cli-plugin-contract@2.182.2)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-cdk/toolkit-lib': 1.46.2(@aws-cdk/cli-plugin-contract@2.182.2)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       execa: 9.6.1
       minimatch: 10.2.3
       strip-ansi: 7.2.0
       tsx: 4.19.4
-      typescript: 5.9.3
+      typescript: 5.8.3
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
       - '@aws-sdk/types'
       - constructs
 
-  '@aws-amplify/backend-deployer@2.2.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)':
+  '@aws-amplify/backend-deployer@2.3.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-cdk/toolkit-lib': 1.32.0(@aws-cdk/cli-plugin-contract@2.182.2)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-cdk/toolkit-lib': 1.46.2(@aws-cdk/cli-plugin-contract@2.182.2)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       execa: 9.6.1
       minimatch: 10.2.3
       strip-ansi: 7.2.0
       tsx: 4.19.4
-      typescript: 5.9.3
+      typescript: 5.8.3
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
       - '@aws-sdk/types'
       - constructs
 
-  '@aws-amplify/backend-function@1.19.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
+  '@aws-amplify/backend-function@1.19.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-s3': 3.1121.0
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
@@ -6764,28 +6967,17 @@ snapshots:
     dependencies:
       zod: 3.25.17
 
-  '@aws-amplify/backend-output-storage@1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
+  '@aws-amplify/backend-output-storage@1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
       - '@aws-sdk/types'
       - constructs
       - zod
-
-  '@aws-amplify/backend-secret@1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
-    dependencies:
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-sdk/client-ssm': 3.1121.0
-    transitivePeerDependencies:
-      - '@aws-cdk/cli-plugin-contract'
-      - '@aws-sdk/types'
-      - aws-cdk-lib
-      - constructs
 
   '@aws-amplify/backend-secret@1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
@@ -6798,11 +6990,22 @@ snapshots:
       - aws-cdk-lib
       - constructs
 
-  '@aws-amplify/backend-storage@1.6.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
+  '@aws-amplify/backend-secret@1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+    dependencies:
+      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-sdk/client-ssm': 3.1121.0
+    transitivePeerDependencies:
+      - '@aws-cdk/cli-plugin-contract'
+      - '@aws-sdk/types'
+      - aws-cdk-lib
+      - constructs
+
+  '@aws-amplify/backend-storage@1.6.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
     transitivePeerDependencies:
@@ -6810,19 +7013,19 @@ snapshots:
       - '@aws-sdk/types'
       - zod
 
-  '@aws-amplify/backend@1.25.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)':
+  '@aws-amplify/backend@1.25.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)':
     dependencies:
-      '@aws-amplify/backend-auth': 1.10.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/backend-data': 1.9.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
-      '@aws-amplify/backend-function': 1.19.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/backend-auth': 1.10.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/backend-data': 1.9.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
+      '@aws-amplify/backend-function': 1.19.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/backend-secret': 1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/backend-storage': 1.6.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
-      '@aws-amplify/client-config': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/backend-secret': 1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/backend-storage': 1.6.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/client-config': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
       '@aws-amplify/data-schema': 1.25.6
-      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-amplify': 3.1121.0
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
@@ -6835,9 +7038,9 @@ snapshots:
       - supports-color
       - zod
 
-  '@aws-amplify/cli-core@2.2.6(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+  '@aws-amplify/cli-core@2.2.7(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-cloudformation': 3.1121.0
       '@inquirer/prompts': 7.10.1(@types/node@26.6.6)
       '@opentelemetry/api': 1.9.1
@@ -6855,9 +7058,9 @@ snapshots:
       - aws-cdk-lib
       - constructs
 
-  '@aws-amplify/cli-core@2.2.6(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+  '@aws-amplify/cli-core@2.2.7(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-cloudformation': 3.1121.0
       '@inquirer/prompts': 7.10.1(@types/node@26.6.6)
       '@opentelemetry/api': 1.9.1
@@ -6874,44 +7077,6 @@ snapshots:
       - '@types/node'
       - aws-cdk-lib
       - constructs
-
-  '@aws-amplify/client-config@1.11.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
-    dependencies:
-      '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/deployed-backend-client': 1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/model-generator': 1.2.4(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-sdk/client-amplify': 3.1121.0
-      '@aws-sdk/client-cloudformation': 3.1121.0
-      '@aws-sdk/client-s3': 3.1121.0
-      zod: 3.25.17
-    transitivePeerDependencies:
-      - '@aws-cdk/cli-plugin-contract'
-      - '@aws-sdk/types'
-      - aws-cdk-lib
-      - constructs
-      - encoding
-      - supports-color
-
-  '@aws-amplify/client-config@1.11.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
-    dependencies:
-      '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/deployed-backend-client': 1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/model-generator': 1.2.4(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-sdk/client-amplify': 3.1121.0
-      '@aws-sdk/client-cloudformation': 3.1121.0
-      '@aws-sdk/client-s3': 3.1121.0
-      zod: 3.25.17
-    transitivePeerDependencies:
-      - '@aws-cdk/cli-plugin-contract'
-      - '@aws-sdk/types'
-      - aws-cdk-lib
-      - constructs
-      - encoding
-      - supports-color
 
   '@aws-amplify/client-config@1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
     dependencies:
@@ -6920,6 +7085,25 @@ snapshots:
       '@aws-amplify/model-generator': 1.2.5(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
       '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-sdk/client-amplify': 3.1121.0
+      '@aws-sdk/client-cloudformation': 3.1121.0
+      '@aws-sdk/client-s3': 3.1121.0
+      zod: 3.25.17
+    transitivePeerDependencies:
+      - '@aws-cdk/cli-plugin-contract'
+      - '@aws-sdk/types'
+      - aws-cdk-lib
+      - constructs
+      - encoding
+      - supports-color
+
+  '@aws-amplify/client-config@1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
+    dependencies:
+      '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
+      '@aws-amplify/deployed-backend-client': 1.8.3(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/model-generator': 1.2.5(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-amplify': 3.1121.0
       '@aws-sdk/client-cloudformation': 3.1121.0
       '@aws-sdk/client-s3': 3.1121.0
@@ -6997,36 +7181,6 @@ snapshots:
       rxjs: 7.8.2
       ulid: 2.4.0
 
-  '@aws-amplify/deployed-backend-client@1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
-    dependencies:
-      '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-sdk/client-amplify': 3.1121.0
-      '@aws-sdk/client-cloudformation': 3.1121.0
-      '@aws-sdk/client-s3': 3.1121.0
-      '@aws-sdk/types': 3.974.5
-      zod: 3.25.17
-    transitivePeerDependencies:
-      - '@aws-cdk/cli-plugin-contract'
-      - aws-cdk-lib
-      - constructs
-
-  '@aws-amplify/deployed-backend-client@1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
-    dependencies:
-      '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-sdk/client-amplify': 3.1121.0
-      '@aws-sdk/client-cloudformation': 3.1121.0
-      '@aws-sdk/client-s3': 3.1121.0
-      '@aws-sdk/types': 3.975.1
-      zod: 3.25.17
-    transitivePeerDependencies:
-      - '@aws-cdk/cli-plugin-contract'
-      - aws-cdk-lib
-      - constructs
-
   '@aws-amplify/deployed-backend-client@1.8.3(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
@@ -7042,7 +7196,22 @@ snapshots:
       - aws-cdk-lib
       - constructs
 
-  '@aws-amplify/form-generator@1.2.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)':
+  '@aws-amplify/deployed-backend-client@1.8.3(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+    dependencies:
+      '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-sdk/client-amplify': 3.1121.0
+      '@aws-sdk/client-cloudformation': 3.1121.0
+      '@aws-sdk/client-s3': 3.1121.0
+      '@aws-sdk/types': 3.975.2
+      zod: 3.25.17
+    transitivePeerDependencies:
+      - '@aws-cdk/cli-plugin-contract'
+      - aws-cdk-lib
+      - constructs
+
+  '@aws-amplify/form-generator@1.2.8(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)':
     dependencies:
       '@aws-amplify/appsync-modelgen-plugin': 2.15.3(graphql@15.10.3)(supports-color@7.2.0)
       '@aws-amplify/codegen-ui': 2.20.7
@@ -7162,27 +7331,20 @@ snapshots:
       source-map-support: 0.5.21
       yargs: 15.4.1
 
-  '@aws-amplify/model-generator@1.2.4(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)':
+  '@aws-amplify/hosting@1.0.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)(zod@3.25.17)':
     dependencies:
       '@aws-amplify/backend-output-schemas': 1.8.0(zod@3.25.17)
-      '@aws-amplify/deployed-backend-client': 1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/graphql-generator': 0.5.4(supports-color@7.2.0)
-      '@aws-amplify/graphql-types-generator': 3.6.0
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-sdk/client-amplify': 3.1121.0
-      '@aws-sdk/client-appsync': 3.1121.0
-      '@aws-sdk/client-cloudformation': 3.1121.0
-      '@aws-sdk/client-s3': 3.1121.0
-      '@aws-sdk/credential-providers': 3.1121.0
-      '@aws-sdk/types': 3.974.5
-      graphql: 15.10.3
+      '@aws-amplify/backend-output-storage': 1.4.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(zod@3.25.17)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-blocks/hosting': 0.3.1(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)
+      '@aws-blocks/pipeline': 0.2.4(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)
+      aws-cdk-lib: 2.268.0(constructs@10.6.0)
+      constructs: 10.6.0
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
-      - aws-cdk-lib
-      - constructs
-      - encoding
-      - supports-color
+      - '@aws-sdk/types'
+      - typescript
       - zod
 
   '@aws-amplify/model-generator@1.2.5(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(zod@3.25.17)':
@@ -7215,9 +7377,9 @@ snapshots:
       lodash: 4.18.1
       tslib: 2.8.1
 
-  '@aws-amplify/platform-core@1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+  '@aws-amplify/platform-core@1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-sts': 3.1121.0
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.1)
@@ -7234,9 +7396,9 @@ snapshots:
       - '@aws-cdk/cli-plugin-contract'
       - '@aws-sdk/types'
 
-  '@aws-amplify/platform-core@1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+  '@aws-amplify/platform-core@1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-sts': 3.1121.0
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.1)
@@ -7272,19 +7434,38 @@ snapshots:
       - '@aws-cdk/cli-plugin-contract'
       - '@aws-sdk/types'
 
-  '@aws-amplify/plugin-types@1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+  '@aws-amplify/platform-core@1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-cdk/toolkit-lib': 1.32.0(@aws-cdk/cli-plugin-contract@2.182.2)
-      '@aws-sdk/types': 3.974.5
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-sdk/client-sts': 3.1121.0
+      '@opentelemetry/api': 1.9.1
+      '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.1)
+      '@opentelemetry/sdk-trace-base': 2.10.0(@opentelemetry/api@1.9.1)
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
+      is-ci: 4.1.0
+      lodash.mergewith: 4.6.2
+      lodash.snakecase: 4.1.1
+      semver: 7.8.5
+      uuid: 11.1.1
+      zod: 3.25.17
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
+      - '@aws-sdk/types'
 
   '@aws-amplify/plugin-types@1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
       '@aws-cdk/toolkit-lib': 1.32.0(@aws-cdk/cli-plugin-contract@2.182.2)
       '@aws-sdk/types': 3.975.1
+      aws-cdk-lib: 2.268.0(constructs@10.6.0)
+      constructs: 10.6.0
+    transitivePeerDependencies:
+      - '@aws-cdk/cli-plugin-contract'
+
+  '@aws-amplify/plugin-types@1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
+    dependencies:
+      '@aws-cdk/toolkit-lib': 1.32.0(@aws-cdk/cli-plugin-contract@2.182.2)
+      '@aws-sdk/types': 3.975.2
       aws-cdk-lib: 2.268.0(constructs@10.6.0)
       constructs: 10.6.0
     transitivePeerDependencies:
@@ -7299,20 +7480,29 @@ snapshots:
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
 
-  '@aws-amplify/sandbox@2.3.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)(typescript@5.9.3)':
+  '@aws-amplify/plugin-types@1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)':
     dependencies:
-      '@aws-amplify/backend-deployer': 2.2.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)
-      '@aws-amplify/backend-secret': 1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/cli-core': 2.2.6(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/client-config': 1.11.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
-      '@aws-amplify/deployed-backend-client': 1.8.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
-      '@aws-amplify/plugin-types': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.974.5)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-cdk/toolkit-lib': 1.32.0(@aws-cdk/cli-plugin-contract@2.182.2)
+      '@aws-sdk/types': 3.975.2
+      aws-cdk-lib: 2.268.0(constructs@10.6.0)
+      constructs: 10.6.0
+    transitivePeerDependencies:
+      - '@aws-cdk/cli-plugin-contract'
+
+  '@aws-amplify/sandbox@2.3.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
+    dependencies:
+      '@aws-amplify/backend-deployer': 2.3.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/backend-secret': 1.4.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/cli-core': 2.2.7(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(@types/node@26.6.6)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/client-config': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
+      '@aws-amplify/deployed-backend-client': 1.8.3(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/client-amplify@3.1121.0)(@aws-sdk/client-cloudformation@3.1121.0)(@aws-sdk/client-s3@3.1121.0)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/plugin-types': 1.13.0(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
       '@aws-sdk/client-cloudwatch-logs': 3.1121.0
       '@aws-sdk/client-lambda': 3.1121.0
       '@aws-sdk/client-ssm': 3.1121.0
       '@aws-sdk/credential-providers': 3.1121.0
-      '@aws-sdk/types': 3.974.5
+      '@aws-sdk/types': 3.975.1
       '@opentelemetry/api': 1.9.1
       '@parcel/watcher': 2.6.0
       debounce-promise: 3.1.2
@@ -7329,12 +7519,11 @@ snapshots:
       - constructs
       - encoding
       - supports-color
-      - typescript
 
-  '@aws-amplify/schema-generator@1.4.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
+  '@aws-amplify/schema-generator@1.4.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)':
     dependencies:
       '@aws-amplify/graphql-schema-generator': 0.11.16(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(supports-color@7.2.0)
-      '@aws-amplify/platform-core': 1.11.1(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.1)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
+      '@aws-amplify/platform-core': 1.12.2(@aws-cdk/cli-plugin-contract@2.182.2)(@aws-sdk/types@3.975.2)(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)
     transitivePeerDependencies:
       - '@aws-cdk/cli-plugin-contract'
       - '@aws-sdk/types'
@@ -7356,6 +7545,56 @@ snapshots:
       crc-32: 1.2.2
       fast-xml-parser: 5.7.3
       tslib: 2.8.1
+
+  '@aws-blocks/hosting@0.3.1(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)':
+    dependencies:
+      '@aws-sdk/client-cloudfront-keyvaluestore': 3.1185.0
+      '@aws-sdk/client-s3': 3.1121.0
+      '@aws-sdk/client-secrets-manager': 3.1121.0
+      '@aws-sdk/client-ssm': 3.1121.0
+      '@aws-sdk/signature-v4a': 3.1138.0
+      '@standard-schema/spec': 1.1.0
+      aws-cdk-lib: 2.268.0(constructs@10.6.0)
+      constructs: 10.6.0
+      cross-spawn: 7.0.6
+      fast-glob: 3.3.3
+      jiti: 2.7.0
+      local-pkg: 0.5.1
+      parse-cache-control: 1.0.1
+      semver: 7.8.5
+      zod: 3.25.17
+    optionalDependencies:
+      typescript: 5.9.3
+
+  '@aws-blocks/hosting@0.5.0(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)':
+    dependencies:
+      '@aws-sdk/client-cloudfront-keyvaluestore': 3.1185.0
+      '@aws-sdk/client-lambda-web': 3.1185.0
+      '@aws-sdk/client-s3': 3.1185.0
+      '@aws-sdk/client-secrets-manager': 3.1185.0
+      '@aws-sdk/client-ssm': 3.1185.0
+      '@aws-sdk/signature-v4a': 3.1138.0
+      '@standard-schema/spec': 1.1.0
+      aws-cdk-lib: 2.268.0(constructs@10.6.0)
+      constructs: 10.6.0
+      cross-spawn: 7.0.6
+      fast-glob: 3.3.3
+      jiti: 2.7.0
+      local-pkg: 0.5.1
+      parse-cache-control: 1.0.1
+      semver: 7.8.5
+      zod: 3.25.76
+    optionalDependencies:
+      typescript: 5.9.3
+
+  '@aws-blocks/pipeline@0.2.4(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)':
+    dependencies:
+      '@aws-blocks/hosting': 0.5.0(aws-cdk-lib@2.268.0(constructs@10.6.0))(constructs@10.6.0)(typescript@5.9.3)
+      aws-cdk-lib: 2.268.0(constructs@10.6.0)
+      constructs: 10.6.0
+    transitivePeerDependencies:
+      - '@opennextjs/aws'
+      - typescript
 
   '@aws-cdk/asset-awscli-v1@2.2.292': {}
 
@@ -7399,7 +7638,15 @@ snapshots:
       jsonschema: 1.5.0
       semver: 7.8.5
 
+  '@aws-cdk/cloud-assembly-api@3.1.0(@aws-cdk/cloud-assembly-schema@55.7.0)':
+    dependencies:
+      '@aws-cdk/cloud-assembly-schema': 55.7.0
+      jsonschema: 1.5.0
+      semver: 7.8.6
+
   '@aws-cdk/cloud-assembly-schema@54.21.0': {}
+
+  '@aws-cdk/cloud-assembly-schema@55.7.0': {}
 
   '@aws-cdk/cloudformation-diff@2.187.4(@aws-sdk/client-cloudformation@3.1121.0)':
     dependencies:
@@ -7415,6 +7662,10 @@ snapshots:
   '@aws-cdk/cx-api@2.267.0(@aws-cdk/cloud-assembly-schema@54.21.0)':
     dependencies:
       '@aws-cdk/cloud-assembly-schema': 54.21.0
+
+  '@aws-cdk/cx-api@2.267.0(@aws-cdk/cloud-assembly-schema@55.7.0)':
+    dependencies:
+      '@aws-cdk/cloud-assembly-schema': 55.7.0
 
   '@aws-cdk/service-spec-types@0.0.270':
     dependencies:
@@ -7473,6 +7724,56 @@ snapshots:
       yaml: 1.10.3
       yazl: 3.3.1
 
+  '@aws-cdk/toolkit-lib@1.46.2(@aws-cdk/cli-plugin-contract@2.182.2)':
+    dependencies:
+      '@aws-cdk/cdk-assets-lib': 1.4.17
+      '@aws-cdk/cli-plugin-contract': 2.182.2
+      '@aws-cdk/cloud-assembly-api': 3.1.0(@aws-cdk/cloud-assembly-schema@55.7.0)
+      '@aws-cdk/cloud-assembly-schema': 55.7.0
+      '@aws-cdk/cloudformation-diff': 2.187.4(@aws-sdk/client-cloudformation@3.1121.0)
+      '@aws-cdk/cx-api': 2.267.0(@aws-cdk/cloud-assembly-schema@55.7.0)
+      '@aws-sdk/client-appsync': 3.1121.0
+      '@aws-sdk/client-bedrock-agentcore-control': 3.1121.0
+      '@aws-sdk/client-cloudcontrol': 3.1121.0
+      '@aws-sdk/client-cloudformation': 3.1121.0
+      '@aws-sdk/client-cloudtrail': 3.1185.0
+      '@aws-sdk/client-cloudwatch-logs': 3.1121.0
+      '@aws-sdk/client-codebuild': 3.1121.0
+      '@aws-sdk/client-ec2': 3.1121.0
+      '@aws-sdk/client-ecr': 3.1121.0
+      '@aws-sdk/client-ecs': 3.1121.0
+      '@aws-sdk/client-elastic-load-balancing-v2': 3.1121.0
+      '@aws-sdk/client-iam': 3.1121.0
+      '@aws-sdk/client-kms': 3.1121.0
+      '@aws-sdk/client-lambda': 3.1121.0
+      '@aws-sdk/client-route-53': 3.1121.0
+      '@aws-sdk/client-s3': 3.1121.0
+      '@aws-sdk/client-secrets-manager': 3.1121.0
+      '@aws-sdk/client-sfn': 3.1121.0
+      '@aws-sdk/client-ssm': 3.1121.0
+      '@aws-sdk/client-sts': 3.1121.0
+      '@aws-sdk/credential-providers': 3.1121.0
+      '@aws-sdk/ec2-metadata-service': 3.1121.0
+      '@aws-sdk/lib-storage': 3.1121.0(@aws-sdk/client-s3@3.1121.0)
+      '@smithy/middleware-endpoint': 4.7.2
+      '@smithy/property-provider': 4.5.2
+      '@smithy/shared-ini-file-loader': 4.7.2
+      '@smithy/util-retry': 4.6.2
+      '@smithy/util-waiter': 4.6.2
+      cdk-from-cfn: 0.342.0
+      chalk: 4.1.2
+      chokidar: 4.0.3
+      cross-spawn: 7.0.6
+      fast-deep-equal: 3.1.3
+      fast-glob: 3.3.3
+      fs-extra: 11.4.0
+      p-limit: 3.1.0
+      picomatch: 4.0.7
+      semver: 7.8.6
+      wrap-ansi: 7.0.0
+      yaml: 2.8.4
+      yazl: 3.3.1
+
   '@aws-crypto/crc32@5.2.0':
     dependencies:
       '@aws-crypto/util': 5.2.0
@@ -7513,6 +7814,14 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/checksums@3.1002.8':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/client-amplify@3.1121.0':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -7526,13 +7835,13 @@ snapshots:
 
   '@aws-sdk/client-amplifyuibuilder@3.1121.0':
     dependencies:
-      '@aws-sdk/core': 3.977.9
+      '@aws-sdk/core': 3.981.2
       '@aws-sdk/credential-provider-node': 3.972.81
-      '@aws-sdk/types': 3.974.5
-      '@smithy/core': 3.33.3
+      '@aws-sdk/types': 3.975.1
+      '@smithy/core': 3.41.1
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
-      '@smithy/types': 4.17.2
+      '@smithy/types': 4.20.0
       tslib: 2.8.1
 
   '@aws-sdk/client-appsync@3.1121.0':
@@ -7572,11 +7881,34 @@ snapshots:
     dependencies:
       '@aws-sdk/core': 3.977.9
       '@aws-sdk/credential-provider-node': 3.972.81
-      '@aws-sdk/types': 3.975.1
+      '@aws-sdk/types': 3.975.2
       '@smithy/core': 3.33.3
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/client-cloudfront-keyvaluestore@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/signature-v4-multi-region': 3.996.53
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
+  '@aws-sdk/client-cloudtrail@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/client-cloudwatch-logs@3.1121.0':
@@ -7760,6 +8092,17 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/client-lambda-web@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/client-lambda@3.1121.0':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -7817,14 +8160,14 @@ snapshots:
 
   '@aws-sdk/client-rds@3.1121.0':
     dependencies:
-      '@aws-sdk/core': 3.977.9
+      '@aws-sdk/core': 3.981.2
       '@aws-sdk/credential-provider-node': 3.972.81
       '@aws-sdk/middleware-sdk-rds': 3.972.58
-      '@aws-sdk/types': 3.974.5
-      '@smithy/core': 3.33.3
+      '@aws-sdk/types': 3.975.1
+      '@smithy/core': 3.41.1
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
-      '@smithy/types': 4.17.2
+      '@smithy/types': 4.20.0
       tslib: 2.8.1
 
   '@aws-sdk/client-route-53@3.1121.0':
@@ -7853,6 +8196,20 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/client-s3@3.1185.0':
+    dependencies:
+      '@aws-sdk/checksums': 3.1002.8
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/middleware-sdk-s3': 3.972.93
+      '@aws-sdk/signature-v4-multi-region': 3.996.53
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/client-secrets-manager@3.1121.0':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -7862,6 +8219,17 @@ snapshots:
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/client-secrets-manager@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/client-sfn@3.1121.0':
@@ -7884,6 +8252,17 @@ snapshots:
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/client-ssm@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/client-sts@3.1121.0':
@@ -7920,6 +8299,17 @@ snapshots:
       bowser: 2.14.1
       tslib: 2.8.1
 
+  '@aws-sdk/core@3.981.3':
+    dependencies:
+      '@aws-sdk/types': 3.975.2
+      '@aws-sdk/xml-builder': 3.972.44
+      '@aws/lambda-invoke-store': 0.3.0
+      '@smithy/core': 3.42.0
+      '@smithy/signature-v4': 5.7.6
+      '@smithy/types': 4.21.0
+      bowser: 2.14.1
+      tslib: 2.8.1
+
   '@aws-sdk/credential-provider-cognito-identity@3.972.69':
     dependencies:
       '@aws-sdk/nested-clients': 3.997.44
@@ -7936,6 +8326,14 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/credential-provider-env@3.972.87':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/credential-provider-http@3.972.72':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -7944,6 +8342,16 @@ snapshots:
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/credential-provider-http@3.972.90':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/credential-provider-ini@3.973.15':
@@ -7962,6 +8370,22 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/credential-provider-ini@3.973.34':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/credential-provider-env': 3.972.87
+      '@aws-sdk/credential-provider-http': 3.972.90
+      '@aws-sdk/credential-provider-login': 3.972.95
+      '@aws-sdk/credential-provider-process': 3.972.87
+      '@aws-sdk/credential-provider-sso': 3.973.31
+      '@aws-sdk/credential-provider-web-identity': 3.972.93
+      '@aws-sdk/nested-clients': 3.998.6
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/credential-provider-imds': 4.6.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/credential-provider-login@3.972.77':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -7969,6 +8393,29 @@ snapshots:
       '@aws-sdk/types': 3.974.5
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/credential-provider-login@3.972.95':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/nested-clients': 3.998.6
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
+  '@aws-sdk/credential-provider-node@3.972.101':
+    dependencies:
+      '@aws-sdk/credential-provider-env': 3.972.87
+      '@aws-sdk/credential-provider-http': 3.972.90
+      '@aws-sdk/credential-provider-ini': 3.973.34
+      '@aws-sdk/credential-provider-process': 3.972.87
+      '@aws-sdk/credential-provider-sso': 3.973.31
+      '@aws-sdk/credential-provider-web-identity': 3.972.93
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/credential-provider-imds': 4.6.0
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/credential-provider-node@3.972.81':
@@ -7993,6 +8440,14 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/credential-provider-process@3.972.87':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/credential-provider-sso@3.973.14':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -8003,6 +8458,16 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@aws-sdk/credential-provider-sso@3.973.31':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/nested-clients': 3.998.6
+      '@aws-sdk/token-providers': 3.1185.0
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@aws-sdk/credential-provider-web-identity@3.972.76':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -8010,6 +8475,15 @@ snapshots:
       '@aws-sdk/types': 3.974.5
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/credential-provider-web-identity@3.972.93':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/nested-clients': 3.998.6
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/credential-providers@3.1121.0':
@@ -8081,11 +8555,11 @@ snapshots:
 
   '@aws-sdk/middleware-sdk-rds@3.972.58':
     dependencies:
-      '@aws-sdk/core': 3.977.9
-      '@aws-sdk/types': 3.974.5
-      '@smithy/core': 3.33.3
-      '@smithy/signature-v4': 5.7.3
-      '@smithy/types': 4.17.2
+      '@aws-sdk/core': 3.981.2
+      '@aws-sdk/types': 3.975.1
+      '@smithy/core': 3.41.1
+      '@smithy/signature-v4': 5.7.5
+      '@smithy/types': 4.20.0
       tslib: 2.8.1
 
   '@aws-sdk/middleware-sdk-route53@3.972.26':
@@ -8101,6 +8575,15 @@ snapshots:
       '@aws-sdk/types': 3.974.5
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/middleware-sdk-s3@3.972.93':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/signature-v4-multi-region': 3.996.53
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/middleware-user-agent@3.972.38':
@@ -8123,6 +8606,17 @@ snapshots:
       '@smithy/fetch-http-handler': 5.7.2
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/nested-clients@3.998.6':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/signature-v4-multi-region': 3.996.53
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/region-config-resolver@3.972.48':
@@ -8153,6 +8647,18 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.8.1
 
+  '@aws-sdk/signature-v4-multi-region@3.996.53':
+    dependencies:
+      '@aws-sdk/types': 3.975.2
+      '@smithy/signature-v4': 5.7.6
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
+  '@aws-sdk/signature-v4a@3.1138.0':
+    dependencies:
+      '@smithy/signature-v4a': 3.6.2
+      tslib: 2.8.1
+
   '@aws-sdk/token-providers@3.1116.0':
     dependencies:
       '@aws-sdk/core': 3.977.9
@@ -8160,6 +8666,15 @@ snapshots:
       '@aws-sdk/types': 3.974.5
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@aws-sdk/token-providers@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/nested-clients': 3.998.6
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/types@3.974.5':
@@ -8170,6 +8685,11 @@ snapshots:
   '@aws-sdk/types@3.975.1':
     dependencies:
       '@smithy/types': 4.20.0
+      tslib: 2.8.1
+
+  '@aws-sdk/types@3.975.2':
+    dependencies:
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/util-arn-parser@3.972.3':
@@ -8212,6 +8732,11 @@ snapshots:
   '@aws-sdk/xml-builder@3.972.43':
     dependencies:
       '@smithy/types': 4.20.0
+      tslib: 2.8.1
+
+  '@aws-sdk/xml-builder@3.972.44':
+    dependencies:
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws/lambda-invoke-store@0.2.4': {}
@@ -9464,10 +9989,21 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.8.1
 
+  '@smithy/core@3.42.0':
+    dependencies:
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@smithy/credential-provider-imds@4.5.2':
     dependencies:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@smithy/credential-provider-imds@4.6.0':
+    dependencies:
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@smithy/eventstream-codec@4.2.14':
@@ -9504,6 +10040,12 @@ snapshots:
     dependencies:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
+      tslib: 2.8.1
+
+  '@smithy/fetch-http-handler@5.8.1':
+    dependencies:
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@smithy/hash-node@4.2.14':
@@ -9594,6 +10136,12 @@ snapshots:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
 
+  '@smithy/node-http-handler@4.14.2':
+    dependencies:
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
   '@smithy/property-provider@4.2.14':
     dependencies:
       '@smithy/types': 4.17.2
@@ -9635,6 +10183,19 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.8.1
 
+  '@smithy/signature-v4@5.7.6':
+    dependencies:
+      '@smithy/core': 3.42.0
+      '@smithy/types': 4.21.0
+      tslib: 2.8.1
+
+  '@smithy/signature-v4a@3.6.2':
+    dependencies:
+      '@smithy/core': 3.41.1
+      '@smithy/signature-v4': 5.7.5
+      '@smithy/types': 4.20.0
+      tslib: 2.8.1
+
   '@smithy/smithy-client@4.12.13':
     dependencies:
       '@smithy/core': 3.33.3
@@ -9658,6 +10219,10 @@ snapshots:
       tslib: 2.8.1
 
   '@smithy/types@4.20.0':
+    dependencies:
+      tslib: 2.8.1
+
+  '@smithy/types@4.21.0':
     dependencies:
       tslib: 2.8.1
 
@@ -9792,6 +10357,8 @@ snapshots:
   '@smithy/uuid@1.1.2':
     dependencies:
       tslib: 2.8.1
+
+  '@standard-schema/spec@1.1.0': {}
 
   '@stripe/react-stripe-js@6.8.0(@stripe/stripe-js@9.17.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -10400,6 +10967,8 @@ snapshots:
 
   cdk-from-cfn@0.304.0: {}
 
+  cdk-from-cfn@0.342.0: {}
+
   chalk@2.4.2:
     dependencies:
       ansi-styles: 3.2.1
@@ -10547,6 +11116,8 @@ snapshots:
   common-tags@1.8.2: {}
 
   concat-map@0.0.1: {}
+
+  confbox@0.1.8: {}
 
   constant-case@3.0.4:
     dependencies:
@@ -12075,6 +12646,11 @@ snapshots:
       htmlparser2: 10.1.0
       uhyphen: 0.2.0
 
+  local-pkg@0.5.1:
+    dependencies:
+      mlly: 1.8.2
+      pkg-types: 1.3.1
+
   locate-path@5.0.0:
     dependencies:
       p-locate: 4.1.0
@@ -12115,8 +12691,6 @@ snapshots:
   lower-case@2.0.2:
     dependencies:
       tslib: 2.8.1
-
-  lru-cache@11.5.2: {}
 
   lru-cache@11.5.4: {}
 
@@ -12624,6 +13198,13 @@ snapshots:
 
   minipass@7.1.3: {}
 
+  mlly@1.8.2:
+    dependencies:
+      acorn: 8.16.0
+      pathe: 2.0.3
+      pkg-types: 1.3.1
+      ufo: 1.6.4
+
   ms@2.1.2: {}
 
   ms@2.1.3: {}
@@ -12828,6 +13409,8 @@ snapshots:
       dot-case: 3.0.4
       tslib: 2.8.1
 
+  parse-cache-control@1.0.1: {}
+
   parse-entities@4.0.2:
     dependencies:
       '@types/unist': 2.0.11
@@ -12890,10 +13473,12 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.2
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
   path-type@4.0.0: {}
+
+  pathe@2.0.3: {}
 
   pdfkit@0.19.1:
     dependencies:
@@ -12950,6 +13535,12 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  pkg-types@1.3.1:
+    dependencies:
+      confbox: 0.1.8
+      mlly: 1.8.2
+      pathe: 2.0.3
 
   pluralize@8.0.0: {}
 
@@ -13311,6 +13902,8 @@ snapshots:
   semver@6.3.1: {}
 
   semver@7.8.5: {}
+
+  semver@7.8.6: {}
 
   sentence-case@3.0.4:
     dependencies:
@@ -13721,9 +14314,13 @@ snapshots:
 
   typescript@4.4.4: {}
 
+  typescript@5.8.3: {}
+
   typescript@5.9.3: {}
 
   ua-parser-js@1.0.41: {}
+
+  ufo@1.6.4: {}
 
   uglify-js@3.19.3:
     optional: true
@@ -14020,5 +14617,7 @@ snapshots:
       toposort: 2.0.2
 
   zod@3.25.17: {}
+
+  zod@3.25.76: {}
 
   zwitch@2.0.4: {}
