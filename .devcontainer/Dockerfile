@@ -1,4 +1,4 @@
-FROM node:26.13.0-trixie
+FROM node:26.15.0-trixie
 
 USER root
 
